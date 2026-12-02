@@ -1,10 +1,10 @@
 <form class="xlvo-choice-form xlvo-answer-form{LOCKED_CLASS}" action="{ACTION}" method="post" novalidate data-xlvo-submit-text="{SUBMIT_TEXT}" data-xlvo-require-selection="1">
 	<input type="hidden" name="xlvo_selection" value="1">
-	<p class="xlvo-voter-type-hint">{VOTER_HINT}</p>
+	<p id="xlvo_choice_hint" class="xlvo-voter-type-hint">{VOTER_HINT}</p>
 	<!-- BEGIN challenge_result -->
 	<p class="xlvo-challenge-result is-{RESULT_STATE}" role="status">{RESULT_TEXT}</p>
 	<!-- END challenge_result -->
-	<div class="xlvo-option-cards">
+	<div class="xlvo-option-cards" role="group" aria-labelledby="xlvo_question_title" aria-describedby="xlvo_choice_hint">
 		<!-- BEGIN option -->
 		<label class="xlvo-option-card{SUBMITTED_CLASS}{RESULT_CLASS}">
 			<input type="{TYPE}" name="option_ids[]" value="{OPTION_ID}" {CHECKED} {DISABLED}>
@@ -17,7 +17,7 @@
 		</label>
 		<!-- END option -->
 	</div>
-	<p class="xlvo-answer-feedback" role="alert" hidden>{FEEDBACK}</p>
+	<p id="xlvo_choice_feedback" class="xlvo-answer-feedback" role="alert" hidden>{FEEDBACK}</p>
 	<div class="xlvo-answer-buttons">
 		<button type="submit" name="cmd[submit]" value="submit" class="xlvo-submit-btn" {SUBMIT_DISABLED}>{SUBMIT_LABEL}</button>
 		<button type="button" class="xlvo-change-answer-btn" {CHANGE_DISABLED}>{CHANGE_TEXT}</button>

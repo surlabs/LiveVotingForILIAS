@@ -24,6 +24,7 @@ use LiveVoting\objects\modes\LiveVotingMode;
 use LiveVoting\platform\LiveVotingDatabase;
 use LiveVoting\platform\LiveVotingException;
 use LiveVoting\Utils\ParamManager;
+use LiveVoting\Utils\LiveVotingUtils;
 use LiveVoting\votings\LiveVoting;
 use LiveVoting\votings\LiveVotingParticipant;
 use LiveVoting\votings\LiveVotingPlayer;
@@ -121,9 +122,9 @@ class LiveVotingSingleVotePlayerGUI extends LiveVotingQuestionTypesUI
         $t = ilLinkButton::getInstance();
         $t->setId(self::BUTTON_TOGGLE_PERCENTAGE);
         if (array_key_exists(self::BUTTON_TOGGLE_PERCENTAGE, $states) && $states[self::BUTTON_TOGGLE_PERCENTAGE]) {
-            $t->setCaption(' %', false);
+            $t->setCaption(LiveVotingUtils::getIconCaption('stats', ilLiveVotingPlugin::getInstance()->txt('player_toggle_percentage')), false);
         } else {
-            $t->setCaption('<span class="glyphicon glyphicon-user" aria-hidden="true"></span>', false);
+            $t->setCaption(LiveVotingUtils::getIconCaption('user', ilLiveVotingPlugin::getInstance()->txt('player_toggle_percentage')), false);
         }
 
         return array($t);

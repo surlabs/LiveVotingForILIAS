@@ -152,6 +152,8 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
             'VOTER_HINT',
             sprintf($plugin->txt('voter_hint_number_range'), $this->getStart() . $unit, $this->getEnd() . $unit)
         );
+        $template->setVariable('DECREASE_LABEL', $plugin->txt('voter_decrease_value'));
+        $template->setVariable('INCREASE_LABEL', $plugin->txt('voter_increase_value'));
         $template->setVariable('SUBMIT_TEXT', $plugin->txt('voter_submit_answer'));
         $template->setVariable(
             'SUBMIT_LABEL',

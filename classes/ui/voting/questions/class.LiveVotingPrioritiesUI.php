@@ -125,7 +125,7 @@ class LiveVotingPrioritiesUI
             }
 
             $form_answers["hidden"] = $this->customFactory->multipleOptions($this->plugin->txt('qtype_1_options'))->withOnLoadCode(function ($id) {
-                return "xlvoForms.initMultipleInputs('" . $id . "');";
+                return \LiveVoting\Utils\LiveVotingUtils::getFormTranslationsJs() . "xlvoForms.initMultipleInputs('" . $id . "');";
             })
                 ->withValue(isset($options) ? str_replace('"', "\'", json_encode(array_map(function ($option) {
                     return [

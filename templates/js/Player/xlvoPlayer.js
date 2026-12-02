@@ -110,6 +110,16 @@ var xlvoPlayer = {
     registerElements: function () {
         if (xlvoPlayer.config.xlvo_ppt == false) {
             $(document).keydown(function (e) {
+                // Shortcuts are for presentation remotes. Never with a modifier, and never while a field or widget
+                // that uses the keys itself has the focus. The single character "b" only acts while no control has
+                // the focus at all, so it never fires while someone types or moves through the page.
+                var active = document.activeElement;
+                var page_focused = !active || active === document.body || active === document.documentElement;
+                if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey
+                    || $(active).is('input, textarea, select, [contenteditable], [contenteditable] *, [role=slider], [role=textbox], [role=combobox], [role=listbox], [role=menu], [role=menuitem], [role=tab]')
+                    || (e.which === 66 && !page_focused)) {
+                    return;
+                }
                 switch (e.which) {
                     case xlvoPlayer.config.keyboard.toggle_results:
                         xlvoPlayer.callPlayer("toggle_results");
@@ -118,12 +128,7 @@ var xlvoPlayer = {
                         xlvoPlayer.callPlayer("toggle_freeze");
                         break;
                     case 66: // b
-                        if ($(":focus").prop("tagName") !== "INPUT") {
-                            // don't use hotkey when an input is focused
-                            xlvoPlayer.callPlayer("toggle_freeze");
-                        } else {
-                            return; // to avoid preventDefault()
-                        }
+                        xlvoPlayer.callPlayer("toggle_freeze");
                         break;
                     case 33: // page up
                     case xlvoPlayer.config.keyboard.previous:
@@ -275,6 +280,55 @@ var xlvoPlayer = {
             var attendees = document.getElementById("xlvo-attendees");
             attendees.innerHTML = this.player.attendees;
         }
+        this.syncDisabledState();
+        this.restoreFocusAfterModal();
+    },
+    /**
+     * The toolbar actions are links, where the disabled attribute means nothing to assistive technology:
+     * mirror it as aria-disabled.
+     */
+    /**
+     * The results are re-rendered while the QR modal is open, so the button that opened it may no longer exist when
+     * the modal returns the focus: give it to the current PIN button instead of leaving it on the page body.
+     */
+    restoreFocusAfterModal: function () {
+        if (xlvoPlayer.modal_focus_bound) {
+            return;
+        }
+        xlvoPlayer.modal_focus_bound = true;
+        document.addEventListener("close", function (event) {
+            if (event.target.tagName !== "DIALOG") {
+                return;
+            }
+            window.setTimeout(function () {
+                var active = document.activeElement;
+                if (!active || active === document.body || !document.body.contains(active)) {
+                    $(".xlvo-results-meta-badge.zoom-action:visible").first().trigger("focus");
+                }
+            }, 0);
+        }, true);
+    },
+    /**
+     * Polite status region for the presenter page, created on first use.
+     */
+    announce: function (text) {
+        var region = $("#xlvo_player_status");
+        if (!region.length) {
+            region = $('<div id="xlvo_player_status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>').appendTo("body");
+        }
+        region.text("");
+        window.setTimeout(function () {
+            region.text(text);
+        }, 100);
+    },
+    syncDisabledState: function () {
+        $('[id^="btn-"]').not('button, input').each(function () {
+            if (this.hasAttribute("disabled")) {
+                this.setAttribute("aria-disabled", "true");
+            } else {
+                this.removeAttribute("aria-disabled");
+            }
+        });
     },
     startRequest: function () {
         xlvoPlayer.request_pending = true;
@@ -326,6 +380,74 @@ var xlvoPlayer = {
         return key ? key : "#" + index;
     },
 
+    /**
+     * Identifies a control so the same one can be found again after the view is rendered anew.
+     */
+    getElementKey: function (element, $container) {
+        if (element.id) {
+            return "#" + CSS.escape(element.id);
+        }
+        var tag = element.tagName.toLowerCase();
+        var data_key = element.getAttribute("data-key");
+        if (data_key !== null) {
+            return tag + '[data-key="' + CSS.escape(data_key) + '"]';
+        }
+        if (element.name) {
+            return tag + '[name="' + CSS.escape(element.name) + '"]';
+        }
+        return { index: xlvoPlayer.getFocusables($container).indexOf(element) };
+    },
+    getFocusables: function ($container) {
+        return $container.find("a[href], button, input, select, textarea, [tabindex]").toArray();
+    },
+    findByKey: function ($container, key) {
+        if (typeof key === "string") {
+            return $container.find(key)[0];
+        }
+        return key.index >= 0 ? xlvoPlayer.getFocusables($container)[key.index] : undefined;
+    },
+    /**
+     * Votes arrive while the presenter works in the view: remember the focus and what was typed.
+     */
+    captureInteraction: function ($container) {
+        var state = { values: [], focus: null, selection: null };
+        $container.find('input[type="text"], textarea').each(function () {
+            if (this.value !== "") {
+                state.values.push({ key: xlvoPlayer.getElementKey(this, $container), value: this.value });
+            }
+        });
+        var active = document.activeElement;
+        if (active && active !== $container[0] && $container[0].contains(active)) {
+            state.focus = xlvoPlayer.getElementKey(active, $container);
+            if (typeof active.selectionStart === "number") {
+                state.selection = [active.selectionStart, active.selectionEnd];
+            }
+        }
+        return state;
+    },
+    restoreInteraction: function ($container, state) {
+        state.values.forEach(function (entry) {
+            var field = xlvoPlayer.findByKey($container, entry.key);
+            if (field && field.value === "") {
+                field.value = entry.value;
+            }
+        });
+        if (state.focus === null) {
+            return;
+        }
+        var target = xlvoPlayer.findByKey($container, state.focus);
+        if (!target) {
+            return;
+        }
+        target.focus({ preventScroll: true });
+        if (state.selection && typeof target.setSelectionRange === "function") {
+            try {
+                target.setSelectionRange(state.selection[0], state.selection[1]);
+            } catch (e) {
+                // Some input types do not support a selection.
+            }
+        }
+    },
     getPlayerData: function () {
         if (xlvoPlayer.isRequestPending()) {
             xlvoPlayer.log("Pause getPlayerData due to running POST");
@@ -400,6 +522,7 @@ var xlvoPlayer = {
                         });
 
                         var previousAnswerCount = $container.find(".xlvo-new-ui .xlvo-free-text-answer").length;
+                        var interaction = xlvoPlayer.captureInteraction($container);
 
                         $container.empty().append(node);
 
@@ -419,6 +542,8 @@ var xlvoPlayer = {
                         if (xlvoPlayer.config.use_mathjax) {
                             il.Util.renderMathJax([document.getElementById('xlvo-display-player')]);
                         }
+
+                        xlvoPlayer.restoreInteraction($container, interaction);
 
                         xlvoPlayer.counter = 0;
                         xlvoPlayer.buttons_handled = false;
@@ -525,25 +650,15 @@ var xlvoPlayer = {
         xlvoPlayer.startRequest();
         $.get(xlvoPlayer.config.base_url, { cmd: "getAttendees" })
             .done(function (data) {
-                let nicknames = "";
-
-                Object.entries(data.nicknames).forEach(([identifier, nickname]) => {
-                    nickname = $("<div>").text(nickname).html();
-                    identifier = $("<div>").text(identifier).html();
-                    nicknames += `
-                        <div class="col-md-3">
-                            <div class="well text-center xlvo_list_nickname">
-                                ${nickname}
-                                <button data-player="${identifier}" class="button-remove-voter" onclick="xlvoPlayer.removeVoter(this)">X</button>
-                            </div>
-                        </div>
-                    `;
-                });
-
                 if (!xlvoPlayer.freeze_nickname_list) {
                     $("#xlvo-attendees").html(data.count);
 
-                    $("#xlvo-nickname-list").html(nicknames);
+                    // Rebuilding an unchanged list every second would take the focus away from the presenter.
+                    var signature = JSON.stringify(data.nicknames);
+                    if (signature !== xlvoPlayer.nickname_list_signature) {
+                        xlvoPlayer.nickname_list_signature = signature;
+                        xlvoPlayer.renderNicknames($("#xlvo-nickname-list"), data.nicknames);
+                    }
                 }
 
                 xlvoPlayer.timeout = setTimeout(
@@ -554,6 +669,39 @@ var xlvoPlayer = {
             .always(function () {
                 xlvoPlayer.endRequest();
             });
+    },
+
+    nickname_list_signature: null,
+
+    renderNicknames: function ($list, nicknames) {
+        var had_focus = $list[0] && $list[0].contains(document.activeElement);
+        var interaction = xlvoPlayer.captureInteraction($list);
+        var label = (xlvoPlayer.config.lng && xlvoPlayer.config.lng.start_remove_participant) || "%s";
+
+        $list.empty();
+        Object.entries(nicknames).forEach(([identifier, nickname]) => {
+            var button = $("<button>", {
+                type: "button",
+                "class": "button-remove-voter",
+                "data-player": identifier,
+                "data-key": identifier,
+                "aria-label": label.replace("%s", nickname),
+                text: "X"
+            }).on("click", function () {
+                xlvoPlayer.removeVoter(this);
+            });
+            var well = $("<div>", { "class": "well text-center xlvo_list_nickname" }).append($("<span>").text(nickname), " ", button);
+            $list.append($("<div>", { "class": "col-md-3" }).append(well));
+        });
+
+        xlvoPlayer.restoreInteraction($list, interaction);
+        if (had_focus && !$list[0].contains(document.activeElement)) {
+            // The participant whose button had the focus left: keep the focus in the list.
+            var first = $list.find("button")[0];
+            if (first) {
+                first.focus();
+            }
+        }
     },
 
     removeVoter: function (element) {
@@ -590,6 +738,7 @@ var xlvoPlayer = {
             var original_text = label.text();
             navigator.clipboard.writeText(copy_button.data("link")).then(function () {
                 label.text(copy_button.data("copied"));
+                xlvoPlayer.announce(copy_button.data("copied"));
                 setTimeout(function () {
                     label.text(original_text);
                 }, 2000);

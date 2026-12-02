@@ -11,7 +11,7 @@
 var xlvoWordCloud = {
 	MIN_FONT: 14,
 	MAX_FONT: 64,
-	COLORS: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
+	COLORS: ['#1d4ed8', '#047857', '#b45309', '#b91c1c'],
 	seen: {},
 	pinned: null,
 
@@ -183,6 +183,15 @@ var xlvoWordCloud = {
 		tooltip.querySelector('.xlvo-word-cloud-tooltip-stats').textContent = xlvoWordCloud.stats(cloud, word);
 		tooltip.classList.toggle('is-pinned', pinned);
 		tooltip.classList.add('is-visible');
+		// The word already says its stats; only the pinned popover, which holds the remove button, is exposed.
+		tooltip.setAttribute('aria-hidden', pinned ? 'false' : 'true');
+		// The remove button can only be used (and reached with Tab) on the pinned popover.
+		$(tooltip).find('.xlvo-word-cloud-remove').attr('tabindex', pinned ? null : '-1');
+		tooltip.setAttribute('aria-label', word.label);
+		$(cloud).find('.xlvo-word-cloud-word').attr('aria-expanded', 'false');
+		if (pinned) {
+			element.setAttribute('aria-expanded', 'true');
+		}
 
 		var left = element.offsetLeft + element.offsetWidth / 2 - tooltip.offsetWidth / 2;
 		left = Math.max(4, Math.min(left, canvas.offsetWidth - tooltip.offsetWidth - 4));
@@ -198,7 +207,10 @@ var xlvoWordCloud = {
 
 	hideTooltip: function (cloud) {
 		var tooltip = cloud.querySelector('.xlvo-word-cloud-tooltip');
+		$(cloud).find('.xlvo-word-cloud-word').attr('aria-expanded', 'false');
 		if (tooltip) {
+			tooltip.setAttribute('aria-hidden', 'true');
+			$(tooltip).find('.xlvo-word-cloud-remove').attr('tabindex', '-1');
 			tooltip.classList.remove('is-visible', 'is-pinned');
 		}
 	},
@@ -213,12 +225,27 @@ var xlvoWordCloud = {
 		var words = '.xlvo-word-cloud .xlvo-word-cloud-word';
 
 		$(document).off('.xlvoWordCloud')
-			.on('mouseenter.xlvoWordCloud focus.xlvoWordCloud', words, function () {
+			.on('mouseenter.xlvoWordCloud focus.xlvoWordCloud', words, function (event) {
+				// Focus given back by Escape must not reopen the tooltip that Escape has just closed.
+				if (event.type === 'focusin' && xlvoWordCloud.suppress_preview) {
+					xlvoWordCloud.suppress_preview = false;
+					return;
+				}
 				if (xlvoWordCloud.pinned === null) {
 					xlvoWordCloud.showTooltip($(this).closest('.xlvo-word-cloud')[0], this, false);
 				}
 			})
 			.on('mouseleave.xlvoWordCloud blur.xlvoWordCloud', words, function () {
+				var cloud = $(this).closest('.xlvo-word-cloud')[0];
+				clearTimeout(xlvoWordCloud.hide_timer);
+				// A short delay lets the pointer move onto the tooltip without it disappearing.
+				xlvoWordCloud.hide_timer = setTimeout(function () {
+					if (xlvoWordCloud.pinned === null && !$(cloud).find('.xlvo-word-cloud-tooltip:hover').length) {
+						xlvoWordCloud.hideTooltip(cloud);
+					}
+				}, 300);
+			})
+			.on('mouseleave.xlvoWordCloud', '.xlvo-word-cloud .xlvo-word-cloud-tooltip', function () {
 				if (xlvoWordCloud.pinned === null) {
 					xlvoWordCloud.hideTooltip($(this).closest('.xlvo-word-cloud')[0]);
 				}
@@ -235,6 +262,10 @@ var xlvoWordCloud = {
 				xlvoWordCloud.pinned = key;
 				this.classList.add('is-pinned');
 				xlvoWordCloud.showTooltip(cloud, this, true);
+				// Opened with the keyboard: the remove button comes next, not the following word.
+				if (event.detail === 0) {
+					$(cloud).find('.xlvo-word-cloud-remove').trigger('focus');
+				}
 			})
 			.on('click.xlvoWordCloud', '.xlvo-word-cloud .xlvo-word-cloud-remove', function (event) {
 				event.stopPropagation();
@@ -253,10 +284,21 @@ var xlvoWordCloud = {
 				}
 			})
 			.on('keydown.xlvoWordCloud', function (event) {
-				if (event.key === 'Escape' && xlvoWordCloud.pinned !== null) {
-					$('.xlvo-word-cloud').each(function () {
-						xlvoWordCloud.unpin(this);
-					});
+				if (event.key !== 'Escape') {
+					return;
+				}
+				var pinned_key = xlvoWordCloud.pinned;
+				var in_tooltip = $(event.target).closest('.xlvo-word-cloud-tooltip').length > 0;
+				$('.xlvo-word-cloud').each(function () {
+					xlvoWordCloud.unpin(this);
+					xlvoWordCloud.hideTooltip(this);
+				});
+				// Back to the word the popover belonged to.
+				if (in_tooltip && pinned_key !== null) {
+					xlvoWordCloud.suppress_preview = true;
+					$('.xlvo-word-cloud .xlvo-word-cloud-word').filter(function () {
+						return this.getAttribute('data-key') === pinned_key;
+					}).first().trigger('focus');
 				}
 			});
 

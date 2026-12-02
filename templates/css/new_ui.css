@@ -1,6 +1,6 @@
 .xlvo-new-ui {
     --xlvo-new-ink: #111827;
-    --xlvo-new-muted: #6b7280;
+    --xlvo-new-muted: #4b5563;
     --xlvo-new-accent: #4f46e5;
     --xlvo-new-surface: #ffffff;
     --xlvo-new-border: #e2e8f0;
@@ -15,6 +15,27 @@ body.xlvo-new-ui-page .lxvo-row {
     background: #f3f4f6;
     margin-top: 75px;
     min-height: 100vh;
+}
+
+/* Voter countdown: dark text on light tints (voter.css gives white on orange/red/green, about 3:1) */
+.xlvo-new-ui#xlvo-voter-header #xlvo_countdown.label-cd-running {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.xlvo-new-ui#xlvo-voter-header #xlvo_countdown.label-cd-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.xlvo-new-ui#xlvo-voter-header #xlvo_countdown.label-cd-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* The fixed 64px navbar must not cover the focused element when the page scrolls to it (WCAG 2.4.11) */
+html:has(body.xlvo-new-ui-page) {
+    scroll-padding-top: 80px;
 }
 
 body.xlvo-new-ui-page .xlvo-voter-loading {
@@ -52,7 +73,10 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 .xlvo-new-ui-navbar .navbar-header.pull-right {
     align-items: center;
     display: flex;
+    gap: 12px;
     margin-left: auto;
+    min-width: 0;
+    width: 100%;
 }
 
 .xlvo-new-ui-navbar .xlvo-nickname {
@@ -64,9 +88,13 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     display: flex;
     font-size: 14px;
     font-weight: 700;
-    line-height: 28px;
-    margin: 0 0 0 16px;
+    line-height: 1.2;
+    margin: 0 0 0 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
     padding: 0;
+    text-align: right;
+    white-space: normal;
 }
 
 .xlvo-new-ui-navbar .xlvo-pin {
@@ -80,12 +108,11 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 28px;
+    flex: none;
     margin: 0;
+    order: -1;
     padding: 0 10px;
-    position: absolute;
-    left: 22px;
     text-align: center;
-    top: 18px;
     width: 124px;
 }
 
@@ -192,6 +219,8 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-results-meta-badge.zoom-action {
     background: #111827;
+    border: 0;
+    line-height: inherit;
     color: #fff;
     cursor: pointer;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -452,7 +481,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-free-input .form-control {
     background: var(--xlvo-new-surface);
-    border: 2px solid transparent;
+    border: 2px solid #6b7280;
     border-radius: 12px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
     color: var(--xlvo-new-ink);
@@ -595,6 +624,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     text-align: center;
 }
 
+.xlvo-pin-screen h2.ilHeader:empty,
 .xlvo-pin-screen .ilFormHeader,
 .xlvo-pin-screen .ilFormRequired,
 .xlvo-pin-screen .ilFormRequired--top {
@@ -635,7 +665,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-pin-screen #il_prop_cont_pin_input input#pin_input {
     background: var(--xlvo-new-surface);
-    border: 2px solid var(--xlvo-new-border);
+    border: 2px solid #6b7280;
     border-radius: 14px;
     box-shadow: none;
     color: var(--xlvo-new-ink);
@@ -686,7 +716,6 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     border: 0;
     box-shadow: 0 4px 6px rgba(79, 70, 229, 0.25);
     color: #fff;
-    order: 1;
 }
 
 .xlvo-pin-screen .ilFormCmds #pinBackButton {
@@ -695,7 +724,6 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     box-shadow: none;
     color: var(--xlvo-new-accent);
     margin-top: 12px;
-    order: 2;
 }
 
 /* Number range voting */
@@ -859,7 +887,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-priorities .move-helper {
-    color: #d1d5db;
+    color: #6b7280;
     margin-right: 16px;
     order: 1;
     width: 24px;
@@ -948,7 +976,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-correct-order .move-helper {
-    color: #d1d5db;
+    color: #6b7280;
     margin-right: 16px;
     order: 1;
     width: 24px;
@@ -1197,6 +1225,12 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     display: none;
 }
 
+.xlvo-new-ui .xlvo-bar-solution .xlvo-solution-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 .xlvo-new-ui .xlvo-bar-solution .xlvo-option {
     align-items: center;
     color: var(--xlvo-new-ink);
@@ -1311,12 +1345,12 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-2 .xlvo-color-dot,
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-2 .xlvo-bar-fill {
-    background: #10b981;
+    background: #059669;
 }
 
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-3 .xlvo-color-dot,
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-3 .xlvo-bar-fill {
-    background: #f59e0b;
+    background: #b45309;
 }
 
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-4 .xlvo-color-dot,
@@ -1336,12 +1370,12 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-7 .xlvo-color-dot,
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-7 .xlvo-bar-fill {
-    background: #06b6d4;
+    background: #0891b2;
 }
 
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-8 .xlvo-color-dot,
 .xlvo-new-ui .xlvo-bar-row-wrap.xlvo-bar-color-8 .xlvo-bar-fill {
-    background: #84cc16;
+    background: #4d7c0f;
 }
 
 /* QR join modal */
@@ -1709,7 +1743,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-option-indicator {
-    border: 2px solid #cbd5e1;
+    border: 2px solid #6b7280;
     flex: none;
     height: 22px;
     position: relative;
@@ -1758,7 +1792,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-option-card:has(input:focus-visible) {
-    outline: 3px solid #a5b4fc;
+    outline: 3px solid var(--xlvo-new-accent);
     outline-offset: 2px;
 }
 
@@ -1785,8 +1819,9 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 /* Locked after submitting: the chosen answer stays visible, everything else fades */
 
 .xlvo-new-ui .xlvo-answer-form.is-locked .xlvo-option-card {
+    background: #f9fafb;
+    color: #4b5563;
     cursor: default;
-    opacity: 0.55;
 }
 
 .xlvo-new-ui .xlvo-answer-form.is-locked .xlvo-option-card.is-submitted {
@@ -1871,7 +1906,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 .xlvo-new-ui .xlvo-answer-form.is-locked #lvo_bar_movable .list-group-item {
     background: #e5e7eb;
     box-shadow: none;
-    color: #9ca3af;
+    color: #4b5563;
     cursor: default;
 }
 
@@ -1882,7 +1917,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 .xlvo-new-ui .xlvo-priorities .xlvo-answer-form.is-locked #lvo_bar_movable .list-group-item::before,
 .xlvo-new-ui .xlvo-correct-order .xlvo-answer-form.is-locked .option-letter {
     background: #d1d5db;
-    color: #9ca3af;
+    color: #374151;
 }
 
 .xlvo-new-ui .xlvo-answer-form.is-locked .xlvo-number-range-panel {
@@ -1924,7 +1959,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-free-text-field {
     background: var(--xlvo-new-surface);
-    border: 2px solid var(--xlvo-new-border);
+    border: 2px solid #6b7280;
     border-radius: 12px;
     flex: 1;
     font-size: 1.05em;
@@ -1962,7 +1997,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-free-text-add {
     background: transparent;
-    border: 2px dashed #cbd5e1;
+    border: 2px dashed #6b7280;
     border-radius: 12px;
     color: var(--xlvo-new-muted);
     font-weight: 600;
@@ -1996,10 +2031,12 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     border-radius: 50%;
     color: #fff;
     content: 'ID';
+    content: 'ID' / '';
     display: inline-flex;
     font-size: 11px;
     font-weight: 700;
     height: 28px;
+    flex: none;
     justify-content: center;
     margin-right: 8px;
     width: 28px;
@@ -2086,6 +2123,17 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     margin-right: 8px;
     vertical-align: -3px;
     width: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xlvo-new-ui form[aria-busy='true'] .xlvo-submit-btn::before {
+        animation: none;
+    }
+}
+
+.xlvo-new-ui .xlvo-own-mark {
+    font-weight: 600;
+    margin-left: 4px;
 }
 
 @keyframes xlvo-spin {
@@ -2224,7 +2272,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-scoreboard-points {
-    color: #16a34a;
+    color: #15803d;
     flex: none;
     font-size: 18px;
     font-weight: 700;
@@ -2400,7 +2448,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-nickname-screen #il_prop_cont_nickname_input input#nickname_input {
     background: var(--xlvo-new-surface);
-    border: 2px solid var(--xlvo-new-border);
+    border: 2px solid #6b7280;
     border-radius: 14px;
     box-shadow: none;
     color: var(--xlvo-new-ink);
@@ -2614,7 +2662,68 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 /* free_input.css pins the remove button of categorised answers to the corner with an id selector */
 .xlvo-new-ui #categories .xlvo-vote-free-input > .close {
     right: 12px;
-    top: 50%;
+    top: 12px;
+}
+
+/* Keyboard alternative to dragging: category select and move button under each answer */
+.xlvo-new-ui .xlvo-free-text-results .xlvo-category-move {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    padding: 0 18px 14px;
+}
+
+/* With the move controls, the whole answer (text + controls) is the card */
+.xlvo-new-ui .xlvo-free-text-results .xlvo-vote-free-input:has(> .xlvo-category-move) {
+    background: var(--xlvo-new-surface);
+    border: 1px solid var(--xlvo-new-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.xlvo-new-ui .xlvo-free-text-results .xlvo-vote-free-input:has(> .xlvo-category-move) .well {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding-bottom: 10px;
+}
+
+.xlvo-new-ui .xlvo-free-text-results .xlvo-vote-free-input:has(> .xlvo-category-move) > .close {
+    top: 14px;
+    transform: none;
+}
+
+.xlvo-new-ui .xlvo-free-text-results .xlvo-category-select {
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    color: var(--xlvo-new-ink);
+    flex: 0 1 320px;
+    font-size: 14px;
+    height: 36px;
+    min-width: 0;
+    width: auto;
+}
+
+.xlvo-new-ui .xlvo-free-text-results .xlvo-category-move-btn {
+    background: var(--xlvo-new-surface, #fff);
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    color: #374151;
+    flex: none;
+    font-size: 14px;
+    height: 36px;
+    padding: 0 14px;
+}
+
+.xlvo-new-ui .xlvo-free-text-results .xlvo-category-move-btn:hover {
+    border-color: var(--xlvo-new-accent);
+    color: var(--xlvo-new-accent);
+}
+
+.xlvo-new-ui .xlvo-free-text-results .xlvo-category-select:focus-visible,
+.xlvo-new-ui .xlvo-free-text-results .xlvo-category-move-btn:focus-visible {
+    outline: 3px solid var(--xlvo-new-accent);
+    outline-offset: 2px;
 }
 
 /* Free text with results hidden: say so instead of showing an empty panel */
@@ -2661,7 +2770,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-answer-form.is-locked .xlvo-option-card.is-correct {
     background: #dcfce7;
-    border-color: #16a34a;
+    border-color: #15803d;
 }
 
 .xlvo-new-ui .xlvo-answer-form.is-locked .xlvo-option-card.is-wrong {
@@ -2671,13 +2780,13 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .xlvo-answer-form.is-locked .xlvo-option-card.is-solution {
     background: #f0fdf4;
-    border-color: #16a34a;
+    border-color: #15803d;
     border-style: dashed;
 }
 
 .xlvo-new-ui .xlvo-option-card.is-correct input:checked ~ .xlvo-option-indicator {
-    background: #16a34a;
-    border-color: #16a34a;
+    background: #15803d;
+    border-color: #15803d;
 }
 
 .xlvo-new-ui .xlvo-option-card.is-wrong input:checked ~ .xlvo-option-indicator {
@@ -2686,7 +2795,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-option-card.is-solution .xlvo-option-indicator {
-    border-color: #16a34a;
+    border-color: #15803d;
 }
 
 .xlvo-new-ui .xlvo-option-result {
@@ -2700,7 +2809,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 
 .xlvo-new-ui .is-correct .xlvo-option-result,
 .xlvo-new-ui .is-solution .xlvo-option-result {
-    background: #16a34a;
+    background: #15803d;
     color: #fff;
 }
 
@@ -2743,8 +2852,8 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 /* The voter's own row in the scoreboard */
 .xlvo-new-ui .xlvo-scoreboard-row.is-own {
     background: #dcfce7;
-    border-color: #16a34a;
-    box-shadow: 0 0 0 1px #16a34a;
+    border-color: #15803d;
+    box-shadow: 0 0 0 1px #15803d;
 }
 
 .xlvo-new-ui .xlvo-scoreboard-row.is-own .xlvo-scoreboard-name {
@@ -2837,7 +2946,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-podium-points {
-    color: #16a34a;
+    color: #15803d;
     font-weight: 700;
 }
 
@@ -2899,7 +3008,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-word-counter {
-    color: #9ca3af;
+    color: #6b7280;
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
@@ -2912,7 +3021,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-word-counter.is-near {
-    color: #d97706;
+    color: #b45309;
 }
 
 .xlvo-new-ui .xlvo-word-counter.is-full {
@@ -2924,7 +3033,7 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui .xlvo-word-hint {
-    color: #d97706;
+    color: #b45309;
     flex-basis: 100%;
     font-size: 0.8rem;
     font-weight: 500;
@@ -2933,11 +3042,14 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     opacity: 0;
     overflow: hidden;
     transition: opacity 0.2s;
+    /* Hidden from screen readers too while it is not shown; it is announced through the status region */
+    visibility: hidden;
 }
 
 .xlvo-new-ui .xlvo-word-hint.is-visible {
     height: auto;
     opacity: 1;
+    visibility: visible;
 }
 
 /* Word cloud results: the words are placed by xlvoWordCloud.js */
@@ -2962,6 +3074,8 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
     border-radius: 4px;
     cursor: pointer;
     line-height: 1.1;
+    min-height: 24px;
+    min-width: 24px;
     padding: 2px 4px;
     position: absolute;
     transform-origin: center center;
@@ -3124,5 +3238,102 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 @media (max-width: 640px) {
     .xlvo-new-ui .xlvo-word-cloud-canvas {
         height: 320px;
+    }
+}
+
+/* Ranking: arrow buttons as the keyboard alternative to dragging */
+
+.xlvo-new-ui #lvo_bar_movable .xlvo-move-buttons {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    margin-left: 12px;
+    order: 3;
+}
+
+.xlvo-new-ui #lvo_bar_movable .xlvo-move-btn {
+    align-items: center;
+    background: var(--xlvo-new-surface, #fff);
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    color: #374151;
+    cursor: pointer;
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+    width: 36px;
+}
+
+.xlvo-new-ui #lvo_bar_movable .xlvo-move-btn:hover:not(:disabled) {
+    border-color: var(--xlvo-new-accent);
+    color: var(--xlvo-new-accent);
+}
+
+.xlvo-new-ui #lvo_bar_movable .xlvo-move-btn:focus-visible {
+    outline: 3px solid var(--xlvo-new-accent);
+    outline-offset: 2px;
+}
+
+.xlvo-new-ui #lvo_bar_movable .xlvo-move-btn:disabled {
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: default;
+}
+
+.xlvo-new-ui .xlvo-answer-form.is-locked #lvo_bar_movable .xlvo-move-buttons {
+    display: none;
+}
+
+.xlvo-new-ui .xlvo-results-meta-badge.zoom-action:focus-visible {
+    outline: 3px solid var(--xlvo-new-accent);
+    outline-offset: 2px;
+}
+
+/* Windows high contrast: backgrounds are dropped, so the chosen option is shown with system colours */
+@media (forced-colors: active) {
+    .xlvo-new-ui .xlvo-option-card input:checked ~ .xlvo-option-indicator {
+        background: Highlight;
+        border-color: Highlight;
+        forced-color-adjust: none;
+    }
+
+    .xlvo-new-ui .xlvo-option-card input:checked ~ .xlvo-option-indicator-radio::after {
+        background: HighlightText;
+        forced-color-adjust: none;
+    }
+
+    .xlvo-new-ui .xlvo-option-card input:checked ~ .xlvo-option-indicator-checkbox::after {
+        border-color: HighlightText;
+        forced-color-adjust: none;
+    }
+
+    .xlvo-new-ui .xlvo-option-card:has(input:checked) {
+        border-color: Highlight;
+        outline: 2px solid Highlight;
+    }
+}
+
+/* The question title takes the focus by script: a clean ring around the text, not the float box */
+.xlvo-new-ui #xlvo_question_title:focus {
+    outline: none;
+}
+
+.xlvo-new-ui #xlvo_question_title:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--xlvo-new-accent);
+    outline-offset: 4px;
+}
+
+/* Narrow phones: the PIN gives room to the nickname, so names break between words, not inside them */
+@media (max-width: 400px) {
+    .xlvo-new-ui-navbar {
+        padding: 0 16px;
+    }
+
+    .xlvo-new-ui-navbar .xlvo-pin {
+        font-size: 14px;
+        letter-spacing: 0.04em;
+        width: auto;
     }
 }

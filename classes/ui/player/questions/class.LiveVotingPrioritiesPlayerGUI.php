@@ -77,24 +77,12 @@ class LiveVotingPrioritiesPlayerGUI extends LiveVotingCorrectOrderPlayerGUI
 
 
     /**
+     * Priorities have no correct order and their results are always sorted by points, so there is no button to toggle.
      * @return array
      */
     public function getButtonInstances(): array
     {
-        if (!$this->getPlayer()->isShowResults()) {
-            return array();
-        }
-        $states = $this->getButtonsStates();
-        $b = ilLinkButton::getInstance();
-        $b->setId(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER);
-        if (array_key_exists(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER, $states) && $states[self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER]) {
-            $b->setCaption('<span class="glyphicon glyphicon-align-left"></span>', false);
-        } else {
-            $b->setCaption('<span class="glyphicon glyphicon-sort-by-attributes-alt"></span>', false);
-        }
-
-
-        return array($b);
+        return array();
     }
 
 }

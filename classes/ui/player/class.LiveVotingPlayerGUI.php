@@ -41,6 +41,16 @@ use LiveVoting\votings\LiveVotingParticipant;
 class LiveVotingPlayerGUI
 {
     /**
+     * The voter player runs its own session handler, so these messages travel in the request, not in the session.
+     */
+    private const NICKNAME_REMOVED_PARAM = 'xlvo_nickname_removed';
+
+    /**
+     * Language key of the message for the PIN just entered, if it cannot be used.
+     */
+    private string $pin_error = '';
+
+    /**
      * @var ilLiveVotingPlugin
      */
     private ilLiveVotingPlugin $plugin_object;
@@ -78,7 +88,17 @@ class LiveVotingPlayerGUI
             return;
         }
 
-        $this->setLiveVoting(LiveVoting::getLiveVotingFromPin($pin));
+        $live_voting = LiveVoting::getLiveVotingFromPin((string) $pin);
+        $pin_error = $this->getPinErrorKey($live_voting);
+
+        if ($pin_error !== '') {
+            $param_manager->setPin('');
+            $this->pin_error = $pin_error;
+            $this->requestPin();
+            return;
+        }
+
+        $this->setLiveVoting($live_voting);
 
         $next_class = $DIC->ctrl()->getNextClass();
 
@@ -173,6 +193,7 @@ class LiveVotingPlayerGUI
         global $DIC;
 
         $tpl_voter_player = new ilTemplate($this->getPluginObject()->getDirectory() . '/templates/default/Voter/tpl.voter_player.html', false, false);
+        $tpl_voter_player->setVariable('LOADING_TEXT', htmlspecialchars($this->txt('voter_loading'), ENT_QUOTES, 'UTF-8'));
 
         $this->setVoterPlayerTemplate($tpl_voter_player);
 
@@ -195,7 +216,7 @@ class LiveVotingPlayerGUI
 
         LiveVotingJs::getInstance()->initMathJax();
 
-        $t = array('player_seconds', 'new_voting', 'new_voting_message', 'seconds_left', 'qtype_1_unvote', 'qtype_1_vote', 'voter_submitting');
+        $t = array('player_seconds', 'new_voting', 'new_voting_message', 'seconds_left', 'qtype_1_unvote', 'qtype_1_vote', 'voter_submitting', 'voter_submitted', 'voter_time_up', 'voter_moved_to_position', 'voter_answer_number', 'voter_close_notification');
 
         $delay = LiveVotingConfig::get('request_frequency');
         if (is_numeric($delay)) {
@@ -389,15 +410,21 @@ class LiveVotingPlayerGUI
         $DIC->ui()->mainTemplate()->addJavaScript('Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/templates/default/Voter/pin.js');
         $pin_form = new ilPropertyFormGUI();
         $pin_form->setFormAction($DIC->ctrl()->getLinkTarget($this, 'checkPin'));
-        $pin_form->addCommandButton('#', $this->txt('common_back'), "pinBackButton");
+        // Same order in the DOM as on screen: Send first, then Back.
         $pin_form->addCommandButton('checkPin', $this->txt('voter_send'));
+        $pin_form->addCommandButton('#', $this->txt('common_back'), "pinBackButton");
 
         $te = new ilTextInputGUI($this->txt('voter_pin_input'), 'pin_input');
         $te->setMaxLength(4);
+
+        if ($this->pin_error !== '') {
+            $te->setAlert($this->txt($this->pin_error));
+        }
+
         $pin_form->addItem($te);
 
         $tpl->setVariable('TITLE', $this->txt('player_start_voting'));
-        $tpl->setVariable('FORM', $pin_form->getHTML());
+        $tpl->setVariable('FORM', $this->linkFieldError($pin_form->getHTML(), 'pin_input'));
 
 
         $this->setVoterPlayerTemplate($tpl);
@@ -417,9 +444,10 @@ class LiveVotingPlayerGUI
         global $DIC;
 
         $receivingNickname = $_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['nickname_input']);
+        $nickname_missing = false;
 
         if ($receivingNickname) {
-            $this->collectNickname();
+            $nickname_missing = !$this->collectNickname();
         }
 
         // Show nickname form
@@ -431,10 +459,17 @@ class LiveVotingPlayerGUI
 
         $te = new ilTextInputGUI($this->txt('voter_nickname_input'), 'nickname_input');
         $te->setMaxLength(50);
+        $te->setRequired(true);
+        if ($nickname_missing) {
+            $te->setAlert($DIC->language()->txt('msg_input_is_required'));
+        } elseif ($DIC->http()->wrapper()->query()->has(self::NICKNAME_REMOVED_PARAM)) {
+            $te->setAlert($this->txt('voter_nickname_removed'));
+        }
         $nickname_form->addItem($te);
 
         $tpl->setVariable('TITLE', $this->txt('player_start_voting'));
-        $tpl->setVariable('FORM', $nickname_form->getHTML());
+        // ilTextInputGUI cannot set an autocomplete token: add it so browsers can offer the voter's nickname.
+        $tpl->setVariable('FORM', str_replace('id="nickname_input"', 'id="nickname_input" autocomplete="nickname"', $this->linkFieldError($nickname_form->getHTML(), 'nickname_input')));
 
 
         $this->setVoterPlayerTemplate($tpl);
@@ -445,17 +480,24 @@ class LiveVotingPlayerGUI
         $this->showVotingTemplate();
     }
 
-    protected function collectNickname(): void
+    /**
+     * Saves the nickname and redirects to the voting. Returns false, without saving, when it is empty or only blanks.
+     */
+    protected function collectNickname(): bool
     {
         global $DIC;
 
-        // TODO: Use Ilias API to get and validate post data
+        $nickname = trim(LiveVotingUtils::removeUnsupportedCharacters((string) filter_input(INPUT_POST, 'nickname_input')));
 
-        $nickname = LiveVotingUtils::removeUnsupportedCharacters((string) filter_input(INPUT_POST, 'nickname_input')); // Debemos validar el nickname primero
+        if ($nickname === '') {
+            return false;
+        }
 
         LiveVotingParticipant::getInstance()->setNickname($nickname, $this->live_voting->getPlayer()->getId());
 
         $DIC->ctrl()->redirect($this, 'startVoterPlayer');
+
+        return true;
     }
 
     /**
@@ -469,18 +511,56 @@ class LiveVotingPlayerGUI
 
         $param_manager = ParamManager::getInstance();
 
-        $pin = filter_input(INPUT_POST, 'pin_input');
+        $pin = trim((string) filter_input(INPUT_POST, 'pin_input'));
         $live_voting = LiveVoting::getLiveVotingFromPin($pin);
-        if (isset($live_voting)) {
+        $pin_error = $this->getPinErrorKey($live_voting);
+
+        if ($pin_error === '') {
             $this->setLiveVoting($live_voting);
-            $param_manager->setPin($_POST['pin_input']);
+            $param_manager->setPin($pin);
 
             $DIC->ctrl()->redirect($this, 'startVoterPlayer');
         } else {
+            // Shown by requestPin() in this same request: no redirect, so the message is not lost.
             $param_manager->setPin('');
-            $DIC->ctrl()->redirect($this, 'requestPin');
+            $this->pin_error = $pin_error;
+        }
+    }
+
+    /**
+     * ilPropertyFormGUI shows a field error next to the field but not tied to it: mark the field invalid,
+     * describe it by the message and focus it, so a screen reader reads the error with the field.
+     */
+    private function linkFieldError(string $form_html, string $field_id): string
+    {
+        $alert = '<div class="help-block alert alert-danger" aria-describedby="' . $field_id . '" role="alert">';
+        if (strpos($form_html, $alert) === false) {
+            return $form_html;
         }
 
+        $form_html = str_replace($alert, '<div class="help-block alert alert-danger" id="' . $field_id . '_error" role="alert">', $form_html);
+
+        return str_replace(
+            'id="' . $field_id . '"',
+            'id="' . $field_id . '" aria-invalid="true" aria-describedby="' . $field_id . '_error" autofocus',
+            $form_html
+        );
+    }
+
+    /**
+     * Returns the language key of the message for a PIN that cannot be used, or an empty string.
+     */
+    private function getPinErrorKey(?LiveVoting $live_voting): string
+    {
+        if ($live_voting === null) {
+            return 'voter_msg_validation_error_pin_3';
+        }
+
+        if (!$live_voting->isOnline()) {
+            return 'voter_msg_validation_error_pin_1';
+        }
+
+        return '';
     }
 
     protected function txt(string $key): string
@@ -544,8 +624,12 @@ class LiveVotingPlayerGUI
             $player = $this->live_voting->getPlayer();
 
             if ($this->live_voting->isNicknames() && LiveVotingParticipant::getInstance()->getNickname($player->getId()) == "") {
+                // The voter was already in the voting, so the presenter removed the nickname: say so on the nickname form.
+                $DIC->ctrl()->setParameterByClass(LiveVotingPlayerGUI::class, self::NICKNAME_REMOVED_PARAM, 1);
+                $redirect = $DIC->ctrl()->getLinkTargetByClass(["ilObjPluginDispatchGUI", "LiveVotingPlayerGUI"], 'requestNickname');
+                $DIC->ctrl()->clearParameterByClass(LiveVotingPlayerGUI::class, self::NICKNAME_REMOVED_PARAM);
                 LiveVotingJs::sendResponse([
-                    'redirect' => $DIC->ctrl()->getLinkTargetByClass(["ilObjPluginDispatchGUI", "LiveVotingPlayerGUI"], 'requestNickname')
+                    'redirect' => $redirect
                 ]);
 
                 return;

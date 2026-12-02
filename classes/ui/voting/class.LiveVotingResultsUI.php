@@ -105,7 +105,7 @@ class LiveVotingResultsUI
 
         $rounds = LiveVotingRound::getRounds($this->liveVoting->getId());
         if (!empty($rounds)) {
-            $table_selection = new ilSelectInputGUI('', 'round_id');
+            $table_selection = new ilSelectInputGUI(ilLiveVotingPlugin::getInstance()->txt("common_round"), 'round_id');
             $options = array();
             foreach ($rounds as $round) {
                 $options[$round->getId()] = $round->getTitle();
@@ -114,8 +114,8 @@ class LiveVotingResultsUI
             $table_selection->setValue($this->round->getId());
 
             $DIC->toolbar()->setFormAction($DIC->ctrl()->getFormActionByClass("ilObjLiveVotingGUI", "changeRound"));
-            $DIC->toolbar()->addText(ilLiveVotingPlugin::getInstance()->txt("common_round"));
-            $DIC->toolbar()->addInputItem($table_selection);
+            // The label is output with the select, so the field has an accessible name.
+            $DIC->toolbar()->addInputItem($table_selection, true);
 
             $button = ilSubmitButton::getInstance();
             $button->setCaption(ilLiveVotingPlugin::getInstance()->txt('common_change'), false);

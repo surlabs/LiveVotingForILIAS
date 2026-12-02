@@ -53,6 +53,16 @@ class LiveVotingBarCollectionUI
      * @throws ilSystemStyleException
      * @throws ilTemplateException
      */
+    /**
+     * Ranked bars (priorities) are exposed as a list, so their order is not only visual.
+     */
+    private bool $ranked = false;
+
+    public function setRanked(bool $ranked): void
+    {
+        $this->ranked = $ranked;
+    }
+
     public function __construct()
     {
         $this->tpl = new ilTemplate(ilLiveVotingPlugin::getInstance()->getDirectory() . '/templates/default/Bar/tpl.bar_collection.html', true, true);
@@ -65,6 +75,9 @@ class LiveVotingBarCollectionUI
     public function getHTML(): string
     {
         $this->renderVotersAndVotes();
+        if ($this->ranked) {
+            $this->tpl->setVariable('BARS_ROLE', ' role="list"');
+        }
 
         return $this->tpl->get();
     }
@@ -80,7 +93,7 @@ class LiveVotingBarCollectionUI
             $bar_gui->setColorIndex($this->bar_count);
         }
         $this->tpl->setCurrentBlock('bar');
-        $this->tpl->setVariable('BAR', $bar_gui->getHTML());
+        $this->tpl->setVariable('BAR', $this->ranked ? '<div role="listitem">' . $bar_gui->getHTML() . '</div>' : $bar_gui->getHTML());
         $this->tpl->parseCurrentBlock();
     }
 

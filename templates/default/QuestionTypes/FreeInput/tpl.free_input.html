@@ -1,6 +1,6 @@
 <form class="xlvo-answer-form xlvo-free-text-form{FORM_CLASS}" action="{ACTION}" method="post" novalidate data-xlvo-submit-text="{SUBMIT_TEXT}" data-xlvo-require-text="1" data-xlvo-multi="{MULTI}" data-xlvo-word-cloud="{WORD_CLOUD}" data-xlvo-max-length="{MAX_LENGTH}" data-xlvo-next-index="{NEXT_INDEX}">
-	<p class="xlvo-voter-type-hint">{VOTER_HINT}</p>
-	<div class="xlvo-free-text-inputs">
+	<p id="xlvo_free_text_hint" class="xlvo-voter-type-hint">{VOTER_HINT}</p>
+	<div class="xlvo-free-text-inputs" role="group" aria-labelledby="xlvo_question_title" aria-describedby="xlvo_free_text_hint">
 		<!-- BEGIN row -->
 		<div class="xlvo-free-text-row{ROW_CLASS}">
 			<label class="sr-only" for="{FIELD_ID}">{FIELD_LABEL}</label>
@@ -16,7 +16,7 @@
 			<button type="button" class="xlvo-free-text-remove" aria-label="{REMOVE_LABEL}" title="{REMOVE_LABEL}">&times;</button>
 			<!-- END remove -->
 			<!-- BEGIN word_hint -->
-			<p class="xlvo-word-hint" aria-live="polite">{WORD_HINT}</p>
+			<p class="xlvo-word-hint">{WORD_HINT}</p>
 			<!-- END word_hint -->
 		</div>
 		<!-- END row -->

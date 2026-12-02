@@ -346,7 +346,7 @@ voter_select_option_first#:#Please select an option first.
 voter_select_options_first#:#Please select at least one option.
 voter_submit_answer#:#Submit Answer
 voter_hint_number_range#:#Drag the slider or use the buttons to set a value (%s – %s).
-voter_hint_priorities#:#Drag the items to reorder them (1 is the highest priority).
+voter_hint_priorities#:#Drag the items or use the arrow buttons to reorder them (1 is the highest priority).
 voter_submit_ranking#:#Submit Ranking
 voter_free_text_placeholder#:#Your answer
 voter_remove_answer#:#Remove this answer
@@ -356,10 +356,23 @@ voter_hint_free_text_multi#:#Type your answer(s) below. Press Enter to add more.
 voter_hint_free_text_multi_area#:#Type your answer(s) below. Use the button to add more.
 voter_enter_answer_first#:#Please enter at least one answer to submit.
 voter_submit_answers#:#Submit Answers
-voter_hint_correct_order#:#Drag the items into the correct order.
+voter_hint_correct_order#:#Drag the items or use the arrow buttons to put them in the correct order.
 voter_submit_order#:#Submit Order
 results_participants#:#Participants
 voter_submitting#:#Submitting…
+voter_time_up#:#Time is up
+voter_move_up#:#Move up: %s
+voter_move_down#:#Move down: %s
+voter_moved_to_position#:#%1$s: position %2$s of %3$s
+start_remove_participant#:#Remove %s
+player_previous_question#:#Previous question
+player_next_question#:#Next question
+player_fullscreen#:#Full screen
+player_exit_fullscreen#:#Exit full screen
+player_toggle_percentage#:#Switch between number of votes and percentages
+player_show_correct_order#:#Show correct order
+player_hide_correct_order#:#Hide correct order
+player_show_qr#:#Show QR code
 voter_nickname_input#:#Nickname
 scoreboard_points_unit#:#PTS.
 results_hidden#:#Results are hidden
@@ -378,7 +391,7 @@ voting_type_7#:#WordCloud
 voting_type_7_info#:#Users hand in single words, shown as a word cloud
 voter_word_cloud_placeholder#:#One word
 voter_word_cloud_space_hint#:#One word per answer: a space starts the next one.
-voter_hint_word_cloud#:#One word per answer. Press Enter to add more.
+voter_hint_word_cloud#:#One word per answer. Press Enter or Space to start the next one.
 qtype_7_unique_words#:#Unique
 qtype_7_vote#:#%s vote
 qtype_7_votes#:#%s votes
@@ -388,3 +401,21 @@ qtype_7_overflow_one#:#%s answer does not fit on screen
 qtype_7_overflow_many#:#%s answers do not fit on screen
 qtype_7_one_word_per_answer#:#one word per answer
 qtype_7_results_caption#:#The more often an answer is given, the larger it appears
+categorize_remove#:#Remove %s
+categorize_category_of#:#Category for %s
+categorize_move#:#Move
+categorize_move_label#:#Move %s
+categorize_uncategorized#:#Not categorized
+categorize_moved#:#%1$s moved to %2$s
+voter_decrease_value#:#Decrease value
+voter_increase_value#:#Increase value
+scoreboard_you#:#(you)
+voter_answer_number#:#Answer %s
+voter_close_notification#:#Close notification
+voter_nickname_removed#:#The presenter removed you from the voting. Enter a nickname to join again.
+qr_code_alt#:#QR code to join the voting
+editor_option_add#:#Add after %s
+editor_option_remove#:#Remove %s
+editor_option_up#:#Move %s up
+editor_option_down#:#Move %s down
+voter_loading#:#Loading…

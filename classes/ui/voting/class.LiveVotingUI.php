@@ -40,6 +40,7 @@ use LiveVoting\platform\LiveVotingException;
 use LiveVoting\UI\QuestionsResults\LiveVotingInputFreeTextUI;
 use LiveVoting\Utils\LiveVotingJs;
 use LiveVoting\Utils\ParamManager;
+use LiveVoting\Utils\LiveVotingUtils;
 use LiveVoting\votings\LiveVoting;
 use LiveVoting\votings\LiveVotingPlayer;
 use LiveVoting\votings\LiveVotingVoter;
@@ -161,6 +162,7 @@ class LiveVotingUI
         $param_manager = ParamManager::getInstance();
 
         $template->setVariable('QR-CODE', $this->liveVoting->getQRCode($param_manager->getRefId(), 280));
+        $template->setVariable('QR_ALT', htmlspecialchars($this->pl->txt('qr_code_alt'), ENT_QUOTES, 'UTF-8'));
 
         $template->setVariable('SHORTLINK', $this->liveVoting->getShortLink($param_manager->getRefId()));
 
@@ -172,7 +174,7 @@ class LiveVotingUI
         $template->setVariable("COPIED_TEXT", $this->pl->txt("start_link_copied"));
         $template->setVariable("MODAL_SIGNAL", $modal->getShowSignal());
 
-        $js = LiveVotingJs::getInstance()->addSetting("base_url", $DIC->ctrl()->getLinkTargetByClass("ilObjLiveVotingGUI", "", "", true))->name('Player')->init();
+        $js = LiveVotingJs::getInstance()->addSetting("base_url", $DIC->ctrl()->getLinkTargetByClass("ilObjLiveVotingGUI", "", "", true))->name('Player')->addTranslations(array('start_remove_participant'))->init();
 
         if ($this->liveVoting->isShowAttendees()) {
             $js->call('updateAttendees');
@@ -222,6 +224,12 @@ class LiveVotingUI
         LiveVotingJS::getInstance()->addLibToHeader('screenfull.js');
         LiveVotingJS::getInstance()->ilias($parent)->addSettings($settings)->name('Player')->addTranslations(array(
             'voting_confirm_reset',
+            'categorize_remove',
+            'categorize_category_of',
+            'categorize_move',
+            'categorize_move_label',
+            'categorize_uncategorized',
+            'categorize_moved',
         ))->init()->setRunCode();
 
         $DIC->ui()->mainTemplate()->addCss('Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/templates/css/player.css');
@@ -278,7 +286,7 @@ class LiveVotingUI
             $suspendButton = ilLinkButton::getInstance();
             $suspendButton->addCSSClass('btn-warning');
             $suspendButton->setCaption(
-                '<span class="glyphicon glyphicon-pause"></span> ' . $this->pl->txt('player_freeze'), false
+                '<span class="glyphicon glyphicon-pause" aria-hidden="true"></span> ' . $this->pl->txt('player_freeze'), false
             );
             $suspendButton->setUrl('#');
             $suspendButton->setId('btn-freeze');
@@ -288,7 +296,7 @@ class LiveVotingUI
             $playButton = ilLinkButton::getInstance();
             $playButton->setPrimary(true);
             $playButton->setCaption(
-                '<span class="glyphicon glyphicon-play"></span> ' . $this->pl->txt('player_unfreeze'), false
+                '<span class="glyphicon glyphicon-play" aria-hidden="true"></span> ' . $this->pl->txt('player_unfreeze'), false
             );
             $playButton->setUrl('#');
             $playButton->setId('btn-unfreeze');
@@ -326,13 +334,13 @@ class LiveVotingUI
             $param_manager = ParamManager::getInstance();
             if (!$param_manager->isPpt()) {
                 $prevBtn = ilLinkButton::getInstance();
-                $prevBtn->setCaption('<span class="glyphicon glyphicon-chevron-left"></span>', false);
+                $prevBtn->setCaption(LiveVotingUtils::getIconCaption('chevron-left', $this->pl->txt('player_previous_question')), false);
                 $prevBtn->setId('btn-previous');
                 $prevBtn->setDisabled(true);
                 $DIC->toolbar()->addButtonInstance($prevBtn);
 
                 $nextBtn = ilLinkButton::getInstance();
-                $nextBtn->setCaption('<span class="glyphicon glyphicon-chevron-right"></span>', false);
+                $nextBtn->setCaption(LiveVotingUtils::getIconCaption('chevron-right', $this->pl->txt('player_next_question')), false);
                 $nextBtn->setId('btn-next');
                 $nextBtn->setDisabled(true);
                 $DIC->toolbar()->addButtonInstance($nextBtn);
@@ -345,13 +353,13 @@ class LiveVotingUI
         }
 
         $suspendButton = ilLinkButton::getInstance();
-        $suspendButton->setCaption('<span class="glyphicon glyphicon-fullscreen"></span>', false);
+        $suspendButton->setCaption(LiveVotingUtils::getIconCaption('fullscreen', $this->pl->txt('player_fullscreen')), false);
         $suspendButton->setUrl('#');
         $suspendButton->setId('btn-start-fullscreen');
         $DIC->toolbar()->addButtonInstance($suspendButton);
 
         $suspendButton = ilLinkButton::getInstance();
-        $suspendButton->setCaption('<span class="glyphicon glyphicon-resize-small"></span>', false);
+        $suspendButton->setCaption(LiveVotingUtils::getIconCaption('resize-small', $this->pl->txt('player_exit_fullscreen')), false);
         $suspendButton->setUrl('#');
         $suspendButton->setId('btn-close-fullscreen');
         $DIC->toolbar()->addButtonInstance($suspendButton);

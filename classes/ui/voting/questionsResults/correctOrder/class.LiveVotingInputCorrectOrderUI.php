@@ -94,14 +94,16 @@ class LiveVotingInputCorrectOrderUI extends LiveVotingSingleVoteResultsUI
         $bars->setShowTotalVotes(true);
         $bars->setTotalVotes(LiveVotingVote::countVotes($this->player->getActiveVoting(), $this->player->getRoundId()));
         if ($this->isShowCorrectOrder()) {
-            $solution_html = ilLiveVotingPlugin::getInstance()->txt('qtype_4_correct_solution') . '<br>';
+            // The correct order is an ordered list, not just items shown one under another.
+            $solution_html = ilLiveVotingPlugin::getInstance()->txt('qtype_4_correct_solution') . '<ol class="xlvo-solution-list">';
             /**
              * @var LiveVotingQuestionOption $item
              */
             foreach ($correct_order as $item) {
-                $solution_html .= ' <p><div class="xlvo-option"><span class="label label-primary xlvo-option_letter">' . $item->getCipher()
-                    . '</span> <span class="option_text">' . $item->getTextForPresentation() . '</span></div></p>';
+                $solution_html .= '<li class="xlvo-option"><span class="label label-primary xlvo-option_letter">' . $item->getCipher()
+                    . '</span> <span class="option_text">' . $item->getTextForPresentation() . '</span></li>';
             }
+            $solution_html .= '</ol>';
             $bars->addSolution($solution_html);
         }
 

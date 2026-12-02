@@ -82,7 +82,12 @@ class LiveVotingBarFreeTextUI extends LiveVotingAbstractBarUI implements LiveVot
         $this->tpl->setVariable('ID', $this->vote->getId());
 
         if ($this->isRemovable()) {
-            $this->tpl->touchBlock('remove_button');
+            $this->tpl->setCurrentBlock('remove_button');
+            $this->tpl->setVariable('REMOVE_LABEL', htmlspecialchars(sprintf(
+                ilLiveVotingPlugin::getInstance()->txt('categorize_remove'),
+                strip_tags($this->vote->getFreeInput())
+            ), ENT_QUOTES, 'UTF-8'));
+            $this->tpl->parseCurrentBlock();
         }
         if ($this->isCenter()) {
             $this->tpl->touchBlock('center');

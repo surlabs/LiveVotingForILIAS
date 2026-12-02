@@ -37,6 +37,7 @@ var xlvoFreeInputCategorize = {
 		this._scroll_parent = this.findScrollParent(document.getElementById('xlvo-display-player'));
 		this.initDragula();
 		this.initButtons();
+		this.initMoveControls();
 		this.initialized = true;
 		$('div.ilTabsContentOuter').append($('#srag_waiter'));  // necessary for fullscreen mode
 		this.log('xlvoFreeInputCategorize initialized');
@@ -52,7 +53,7 @@ var xlvoFreeInputCategorize = {
 		}
 		this.drake = dragula($.find('.xlvo-free-text-results div.xlvo-bars'), {
 			moves: function (el, source, handle) {
-				return $(el).is("div") && !$(handle).closest('button.close').length;
+				return $(el).is("div") && !$(handle).closest('button.close, .xlvo-category-move').length;
 			},
 			accepts: function (el, target, source) {
 				return target !== source;
@@ -67,6 +68,7 @@ var xlvoFreeInputCategorize = {
 				var vote = $(el).is('div.xlvo-vote-free-input') ? el : $(el).find('div.xlvo-vote-free-input')[0];
 				var category_id = $(target).closest('[data-category-id]').attr('data-category-id');
 				xlvoFreeInputCategorize.changeCategory(vote.getAttribute('data-vote-id'), category_id === undefined ? 'undefined' : category_id);
+				$(vote).find('select.xlvo-category-select').val(category_id === undefined ? '0' : category_id);
 				xlvoFreeInputCategorize.recalculatePlayerHeight();
 			}).on('dragend', function () {
 				xlvoFreeInputCategorize.stopAutoScroll();
@@ -182,10 +184,11 @@ var xlvoFreeInputCategorize = {
 			title: $('#category_input').val()
 		}).done(function (data) {
 			var title = xlvoFreeInputCategorize.escape($('#category_input').val());
+			var remove_label = xlvoFreeInputCategorize.escape(xlvoFreeInputCategorize.txt('categorize_remove', 'Remove %s').replace('%s', $('#category_input').val()));
 			// append category, with the same structure the server renders
 			$('div#categories').append(
 				'<div id="category_id_' + data.category_id + '" class="col-md-4" data-category-id="' + data.category_id + '">' +
-					'<button type="button" class="close" aria-label="Close" onClick="xlvoFreeInputCategorize.removeCategory($(this).parent());">' +
+					'<button type="button" class="close" aria-label="' + remove_label + '" onClick="xlvoFreeInputCategorize.removeCategory($(this).parent());">' +
 						'<span aria-hidden="true">&times;</span>' +
 					'</button>' +
 					'<fieldset class="well xlvo-category category_dropzone" data-category-id="' + data.category_id + '">' +
@@ -200,6 +203,7 @@ var xlvoFreeInputCategorize = {
 
 			// flush input
 			$('#category_input').val('');
+			xlvoFreeInputCategorize.initMoveControls();
 
 			// recalculate height of player
 			xlvoFreeInputCategorize.recalculatePlayerHeight();
@@ -231,6 +235,7 @@ var xlvoFreeInputCategorize = {
 			// 	$('div.bars:last')[0].append(element);
 			// });
 			category.remove();
+			xlvoFreeInputCategorize.initMoveControls();
 			// recalculate height of player
 			xlvoFreeInputCategorize.recalculatePlayerHeight();
 		}).always(function(){
@@ -253,8 +258,9 @@ var xlvoFreeInputCategorize = {
 			call: 'add_vote',
 			input: $('#answer_input').val()
 		}).done(function (data) {
+			var remove_label = xlvoFreeInputCategorize.escape(xlvoFreeInputCategorize.txt('categorize_remove', 'Remove %s').replace('%s', $('#answer_input').val()));
 			var answer = '<div id="vote_id_' + data.vote_id + '" class="xlvo-vote-free-input" data-vote-id="' + data.vote_id + '">' +
-					'<button type="button" class="close" aria-label="Close" onClick="xlvoFreeInputCategorize.removeAnswer(this)">' +
+					'<button type="button" class="close" aria-label="' + remove_label + '" onClick="xlvoFreeInputCategorize.removeAnswer(this)">' +
 						'<span aria-hidden="true">&times;</span>' +
 					'</button>' +
 					'<div class="well well-sm">' +
@@ -267,6 +273,7 @@ var xlvoFreeInputCategorize = {
 
 			// flush input
 			$('#answer_input').val('');
+			xlvoFreeInputCategorize.initMoveControls();
 
 			// recalculate height of player
 			xlvoFreeInputCategorize.recalculatePlayerHeight();
@@ -306,6 +313,103 @@ var xlvoFreeInputCategorize = {
 		}).always(function(){
 			xlvoFreeInputCategorize.endRequest();
 		});
+	},
+
+	/**
+	 * Dragging is not the only way: every answer gets a category select and a move button, so it can be
+	 * categorised with the keyboard or a screen reader. A button confirms the move because a select changes
+	 * its value on every arrow key.
+	 */
+	initMoveControls: function () {
+		var self = xlvoFreeInputCategorize;
+		var categories = [{id: '0', title: self.txt('categorize_uncategorized', 'Not categorized')}];
+		$('.xlvo-free-text-results #categories > div[data-category-id]').each(function () {
+			categories.push({
+				id: String($(this).attr('data-category-id')),
+				title: $.trim($(this).find('legend').first().text())
+			});
+		});
+
+		$('.xlvo-free-text-results .xlvo-vote-free-input').each(function () {
+			var vote = $(this);
+			var vote_id = vote.attr('data-vote-id');
+			var answer = self.answerText(vote);
+			var controls = vote.children('.xlvo-category-move');
+
+			if (!controls.length) {
+				controls = $('<div class="xlvo-category-move"></div>');
+				$('<select class="form-control input-sm xlvo-category-select"></select>')
+					.attr('id', 'xlvo_category_select_' + vote_id)
+					.attr('aria-label', self.txt('categorize_category_of', 'Category for %s').replace('%s', answer))
+					.appendTo(controls);
+				$('<button type="button" class="btn btn-default btn-sm xlvo-category-move-btn"></button>')
+					.attr('id', 'xlvo_category_move_' + vote_id)
+					.attr('aria-label', self.txt('categorize_move_label', 'Move %s').replace('%s', answer))
+					.text(self.txt('categorize_move', 'Move'))
+					.appendTo(controls);
+				vote.append(controls);
+			}
+
+			var select = controls.find('select');
+			select.empty();
+			$.each(categories, function (i, category) {
+				$('<option></option>').val(category.id).text(category.title).appendTo(select);
+			});
+			select.val(self.currentCategory(vote));
+		});
+
+		$(document).off('click.xlvoCategorize').on('click.xlvoCategorize', '.xlvo-category-move-btn', function () {
+			self.moveToCategory($(this).closest('.xlvo-vote-free-input'));
+		});
+	},
+
+	answerText: function (vote) {
+		return $.trim(vote.find('.well span').not('.label').first().text());
+	},
+
+	currentCategory: function (vote) {
+		return String(vote.closest('#categories > div[data-category-id]').attr('data-category-id') || '0');
+	},
+
+	/**
+	 * @param vote jQuery answer element
+	 */
+	moveToCategory: function (vote) {
+		var self = xlvoFreeInputCategorize;
+		var select = vote.find('select.xlvo-category-select');
+		var category_id = String(select.val());
+		var target = (category_id === '0')
+			? $('.xlvo-free-text-results #answers .xlvo-bars').first()
+			: $('.xlvo-free-text-results #categories > div[data-category-id="' + category_id + '"] .xlvo-bars').first();
+
+		if (!target.length || category_id === self.currentCategory(vote)) {
+			return;
+		}
+
+		var button = vote.find('.xlvo-category-move-btn')[0];
+		target.append(vote);
+		self.changeCategory(vote.attr('data-vote-id'), category_id === '0' ? 'undefined' : category_id);
+		// Moving the answer drops the focus: put it back on the same button.
+		button.focus();
+		self.announce(self.txt('categorize_moved', '%1$s moved to %2$s')
+			.replace('%1$s', self.answerText(vote))
+			.replace('%2$s', select.find('option:selected').text()));
+	},
+
+	announce: function (text) {
+		var region = $('#xlvo_categorize_status');
+		if (!region.length) {
+			region = $('<div id="xlvo_categorize_status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>').appendTo('body');
+		}
+		region.text('');
+		window.setTimeout(function () {
+			region.text(text);
+		}, 100);
+	},
+
+	txt: function (key, fallback) {
+		var lng = (window.xlvoPlayer && xlvoPlayer.config && xlvoPlayer.config.lng) || {};
+		return lng[key] || fallback;
 	},
 
 	/**

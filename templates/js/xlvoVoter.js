@@ -53,7 +53,10 @@ var xlvoVoter = {
 		this.countdown_element = $('#xlvo_countdown');
 		this.player_element = $('#xlvo_voter_player');
 
-		$('.xlvo-nickname').attr('href', xlvoVoter.config.base_url + '&cmd=requestNickname');
+		var nickname = $('.xlvo-nickname');
+		nickname.attr('href', xlvoVoter.config.base_url + '&cmd=requestNickname');
+		// An empty link would be a nameless tab stop.
+		nickname.toggle(nickname.text().trim() !== '');
 	},
 	/**
 	 * Choice forms need at least one selected option. The message stays visible until the voter picks one.
@@ -72,6 +75,28 @@ var xlvoVoter = {
 		}
 		if (feedback) {
 			feedback.hidden = has_selection;
+			// The options (or text fields) are marked invalid and point at the message while it is shown.
+			if (!feedback.id) {
+				feedback.id = 'xlvo_answer_feedback';
+			}
+			var group = form.querySelector('.xlvo-option-cards[role="group"]');
+			var targets = group ? [group] : Array.prototype.slice.call(form.querySelectorAll('.xlvo-free-text-field'));
+			targets.forEach(function (target) {
+				var described = (target.getAttribute('aria-describedby') || '').split(' ').filter(function (id) {
+					return id !== '' && id !== feedback.id;
+				});
+				if (!has_selection) {
+					described.push(feedback.id);
+					target.setAttribute('aria-invalid', 'true');
+				} else {
+					target.removeAttribute('aria-invalid');
+				}
+				if (described.length) {
+					target.setAttribute('aria-describedby', described.join(' '));
+				} else {
+					target.removeAttribute('aria-describedby');
+				}
+			});
 		}
 		return has_selection;
 	},
@@ -128,8 +153,19 @@ var xlvoVoter = {
 			row.appendTo($('.xlvo-free-text-inputs', form));
 		}
 		xlvoVoter.refreshWordCounter(row.find('.xlvo-free-text-field')[0]);
+		xlvoVoter.numberFreeTextRows(form);
 		row.find('.xlvo-free-text-field').trigger('focus');
 		return row;
+	},
+
+	/**
+	 * Field labels follow the visible order ("Answer 1", "Answer 2"…) after adding or removing a field.
+	 */
+	numberFreeTextRows: function (form) {
+		var label = (xlvoVoter.config.lng && xlvoVoter.config.lng.voter_answer_number) || '%s';
+		$('.xlvo-free-text-row', form).each(function (i) {
+			$(this).find('label').first().text(label.replace('%s', String(i + 1)));
+		});
 	},
 
 	/**
@@ -186,6 +222,9 @@ var xlvoVoter = {
 
 	flashWordHint: function (row) {
 		var hint = row.find('.xlvo-word-hint');
+		if (!hint.hasClass('is-visible')) {
+			xlvoVoter.announce(hint.text().trim());
+		}
 		hint.addClass('is-visible');
 		clearTimeout(hint.data('xlvo-timer'));
 		hint.data('xlvo-timer', setTimeout(function () {
@@ -203,7 +242,59 @@ var xlvoVoter = {
 		});
 	},
 
+	/**
+	 * Ranking items: the first one cannot move up and the last one cannot move down.
+	 */
+	updateMoveButtons: function (list) {
+		var items = $(list).children('li');
+		items.each(function (index) {
+			$(this).find('.xlvo-move-up').prop('disabled', index === 0);
+			$(this).find('.xlvo-move-down').prop('disabled', index === items.length - 1);
+		});
+	},
+	/**
+	 * Keyboard alternative to dragging the ranking items.
+	 */
+	moveItem: function (button) {
+		var item = $(button).closest('li');
+		var form = item.closest('form')[0];
+		if (form && form.classList.contains('is-locked')) {
+			return;
+		}
+		var up = button.classList.contains('xlvo-move-up');
+		var sibling = up ? item.prev('li') : item.next('li');
+		if (!sibling.length) {
+			return;
+		}
+		if (up) {
+			item.insertBefore(sibling);
+		} else {
+			item.insertAfter(sibling);
+		}
+		var list = item.parent();
+		xlvoVoter.updateMoveButtons(list);
+
+		var same = item.find(up ? '.xlvo-move-up' : '.xlvo-move-down')[0];
+		var other = item.find(up ? '.xlvo-move-down' : '.xlvo-move-up')[0];
+		(same.disabled ? other : same).focus();
+
+		var message = xlvoVoter.config.lng.voter_moved_to_position || '%1$s: %2$s / %3$s';
+		xlvoVoter.announce(message
+			.replace('%1$s', item.attr('data-xlvo-label') || '')
+			.replace('%2$s', String(item.index() + 1))
+			.replace('%3$s', String(list.children('li').length)));
+	},
+
 	initDynamicForms: function () {
+		$(document).off('click.xlvoMove', '#xlvo_voter_player .xlvo-move-btn')
+			.on('click.xlvoMove', '#xlvo_voter_player .xlvo-move-btn', function () {
+				xlvoVoter.moveItem(this);
+			});
+		$(document).off('sortupdate.xlvoMove', '#lvo_bar_movable')
+			.on('sortupdate.xlvoMove', '#lvo_bar_movable', function () {
+				xlvoVoter.updateMoveButtons(this);
+			});
+
 		var free_text = '#xlvo_voter_player .xlvo-new-ui .xlvo-free-text-form';
 		$(document).off('keydown.xlvoNewUI', free_text + ' input.xlvo-free-text-field')
 			.on('keydown.xlvoNewUI', free_text + ' input.xlvo-free-text-field', function (event) {
@@ -231,7 +322,11 @@ var xlvoVoter = {
 				}
 				var row = $(this).closest('.xlvo-free-text-row');
 				if ($('.xlvo-free-text-row', form).length > 1) {
+					// The removed field had the focus: move it to the field before, or the next one.
+					var neighbour = row.prev('.xlvo-free-text-row').length ? row.prev('.xlvo-free-text-row') : row.next('.xlvo-free-text-row');
 					row.remove();
+					xlvoVoter.numberFreeTextRows(form);
+					neighbour.find('.xlvo-free-text-field').trigger('focus');
 				} else {
 					row.find('.xlvo-free-text-field').val('').trigger('focus');
 				}
@@ -314,7 +409,9 @@ var xlvoVoter = {
 				contentType: false,
 				processData: false
 			}).done(function () {
-				xlvoVoter.replaceHTML().fail(restore);
+				xlvoVoter.replaceHTML(function () {
+					xlvoVoter.focusAfterSubmit();
+				}).fail(restore);
 			}).fail(restore);
 		});
 	},
@@ -335,7 +432,7 @@ var xlvoVoter = {
 				}
 
 				if (data.nickname) {
-					$('.xlvo-nickname').text(data.nickname);
+					$('.xlvo-nickname').text(data.nickname).show();
 				}
 
 				if (data.online_voters) {
@@ -369,6 +466,8 @@ var xlvoVoter = {
 				}
 
 				xlvoVoter.player = data;
+				// A new question or a new state replaces the whole screen: the title gets the focus so screen readers read it.
+				var focus_title = voting_has_changed || status_has_changed || frozen_changed;
 				if (status_has_changed || voting_has_changed || forced_update || frozen_changed || show_correct_order_changed) {
 					xlvoVoter.log("Replace HTML & Handle Countdown");
 
@@ -379,7 +478,12 @@ var xlvoVoter = {
 					xlvoVoter.log("show_results_changed:" + show_results_changed);
 					xlvoVoter.log("show_correct_order_changed:" + show_correct_order_changed);
 
-					xlvoVoter.replaceHTML(xlvoVoter.handleCountdown);
+					xlvoVoter.replaceHTML(function () {
+						if (focus_title) {
+							xlvoVoter.focusTitle();
+						}
+						xlvoVoter.handleCountdown();
+					});
 				} else {
 					xlvoVoter.log("handleCountdown");
 					xlvoVoter.handleCountdown();
@@ -408,10 +512,59 @@ var xlvoVoter = {
 				xlvoVoter.counter = 0;
 				xlvoVoter.player_element = $('#xlvo_voter_player');
 				xlvoVoter.fitTextareas(xlvoVoter.player_element);
+				xlvoVoter.updateMoveButtons(xlvoVoter.player_element.find('#lvo_bar_movable'));
 				xlvoVoter.countdown_element = $('#xlvo_countdown');
+				xlvoVoter.updatePageTitle();
 			}
 			success();
 		});
+	},
+	/**
+	 * The page title follows the screen (question, waiting, results), so it says where the voter is.
+	 */
+	updatePageTitle: function () {
+		if (!xlvoVoter.base_title) {
+			xlvoVoter.base_title = document.title || 'LiveVoting';
+		}
+		var heading = $.trim(xlvoVoter.player_element.find('h1').first().text());
+		document.title = heading ? heading + ' – ' + xlvoVoter.base_title : xlvoVoter.base_title;
+	},
+	/**
+	 * Writes a message into the persistent status region, which is not replaced with the screen.
+	 */
+	announce: function (text) {
+		var region = document.getElementById('xlvo_sr_status');
+		if (!region || !text) {
+			return;
+		}
+		region.textContent = '';
+		window.setTimeout(function () {
+			region.textContent = text;
+		}, 100);
+	},
+	feedbackText: function () {
+		return $('#xlvo_voter_player').find('.xlvo-challenge-result, .xlvo-own-place').map(function () {
+			return this.textContent.trim();
+		}).get().filter(Boolean).map(function (text) {
+			// "+7 PTS." already ends a sentence: do not add a second full stop.
+			return /[.!?]$/.test(text) ? text : text + '.';
+		}).join(' ');
+	},
+	focusTitle: function () {
+		var title = document.querySelector('#xlvo_voter_player h1');
+		if (title) {
+			title.focus();
+		}
+		xlvoVoter.announce(xlvoVoter.feedbackText());
+	},
+	focusAfterSubmit: function () {
+		var change_button = document.querySelector('#xlvo_voter_player .xlvo-change-answer-btn:not([disabled])');
+		var target = change_button || document.querySelector('#xlvo_voter_player h1');
+		if (target) {
+			target.focus();
+		}
+		var feedback = xlvoVoter.feedbackText();
+		xlvoVoter.announce(feedback !== '' ? feedback : xlvoVoter.config.lng.voter_submitted);
 	},
 	handleCountdown: function () {
 		if (xlvoVoter.player.has_countdown) {
@@ -436,6 +589,11 @@ var xlvoVoter = {
 				if (xlvoVoter.player.countdown === 10 || xlvoVoter.player.countdown === 5) {
 					$('[aria-live="assertive"]').text(xlvoVoter.player.countdown.toString() + ' ' + xlvoVoter.config.lng.seconds_left);
 				}
+			} else if (xlvoVoter.player.countdown === 0) {
+				xlvoVoter.countdown_element.text('0 ' + xlvoVoter.config.lng.player_seconds);
+				// Votes after the end are not counted, so the form must not look as if it still accepted them.
+				$('#xlvo_voter_player .xlvo-submit-btn').prop('disabled', true);
+				$('[aria-live="assertive"]').text(xlvoVoter.config.lng.voter_time_up);
 			}
 		}
 	},
@@ -477,16 +635,40 @@ var xlvoVoter = {
 						<div class="notification-title">${title}</div>
 						<div class="notification-message">${message}</div>
 					</div>
-					<button class="notification-close" onclick="xlvoVoter.closeNotification('${notificationId}')">×</button>
+					<button type="button" class="notification-close" onclick="xlvoVoter.closeNotification('${notificationId}')"><span aria-hidden="true">×</span></button>
 				`;
+		notification.querySelector('.notification-close').setAttribute('aria-label', xlvoVoter.config.lng.voter_close_notification || 'Close');
 
 		container.appendChild(notification);
+		// The toast is not focused, so its text is read through the status region.
+		xlvoVoter.announce(title + '. ' + message);
+		xlvoVoter.watchNotificationOverlap();
 
 		setTimeout(() => {
 			if (document.getElementById(notificationId)) {
 				xlvoVoter.closeNotification(notificationId);
 			}
 		}, 4500);
+	},
+
+	/**
+	 * A toast must not hide the focused element (e.g. the submit button): it closes as soon as the focus lands under it.
+	 */
+	watchNotificationOverlap: function () {
+		if (xlvoVoter.notification_overlap_bound) {
+			return;
+		}
+		xlvoVoter.notification_overlap_bound = true;
+		document.addEventListener('focusin', function (event) {
+			var target = event.target.getBoundingClientRect();
+			$('#notificationContainer .notification').each(function () {
+				var box = this.getBoundingClientRect();
+				var overlaps = target.left < box.right && target.right > box.left && target.top < box.bottom && target.bottom > box.top;
+				if (overlaps && !this.contains(event.target)) {
+					xlvoVoter.closeNotification(this.id);
+				}
+			});
+		});
 	},
 
 	closeNotification: function(notificationId) {

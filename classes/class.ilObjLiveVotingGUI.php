@@ -41,6 +41,7 @@ use LiveVoting\UI\LiveVotingSettingsUI;
 use LiveVoting\UI\LiveVotingUI;
 use LiveVoting\Utils\LiveVotingJs;
 use LiveVoting\Utils\ParamManager;
+use LiveVoting\Utils\LiveVotingUtils;
 use LiveVoting\votings\LiveVoting;
 use LiveVoting\votings\LiveVotingCategory;
 use LiveVoting\votings\LiveVotingParticipant;
@@ -699,7 +700,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
                 $DIC->ctrl()->setParameter($this, "question_id", $prev_id);
                 $prev = ilLinkButton::getInstance();
                 $prev->setUrl($DIC->ctrl()->getLinkTarget($this, "edit"));
-                $prev->setCaption('<span class="glyphicon glyphicon-chevron-left"></span>', false);
+                $prev->setCaption(LiveVotingUtils::getIconCaption('chevron-left', $this->plugin->txt('player_previous_question')), false);
                 $DIC->toolbar()->addButtonInstance($prev);
             }
 
@@ -707,7 +708,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
                 $DIC->ctrl()->setParameter($this, "question_id", $next_id);
                 $next = ilLinkButton::getInstance();
                 $next->setUrl($DIC->ctrl()->getLinkTarget($this, "edit"));
-                $next->setCaption('<span class="glyphicon glyphicon-chevron-right"></span>', false);
+                $next->setCaption(LiveVotingUtils::getIconCaption('chevron-right', $this->plugin->txt('player_next_question')), false);
                 $DIC->toolbar()->addButtonInstance($next);
             }
         } else {

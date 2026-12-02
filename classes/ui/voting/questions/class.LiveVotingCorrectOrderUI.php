@@ -138,7 +138,7 @@ class LiveVotingCorrectOrderUI
             }
 
             $form_answers["hidden"] = $this->customFactory->correctOrder($this->plugin->txt('qtype_1_options'))->withOnLoadCode(function ($id) {
-                return "xlvoForms.initCorrectOrder('" . $id . "', '" . $this->plugin->txt('qtype_4_option_correct_position') . "', '" . $this->plugin->txt('qtype_4_option_text') . "')";
+                return \LiveVoting\Utils\LiveVotingUtils::getFormTranslationsJs() . "xlvoForms.initCorrectOrder('" . $id . "', '" . $this->plugin->txt('qtype_4_option_correct_position') . "', '" . $this->plugin->txt('qtype_4_option_text') . "')";
             })
                 ->withValue(isset($options) ? str_replace('"', "\'", json_encode(array_map(function ($option) {
                     return [

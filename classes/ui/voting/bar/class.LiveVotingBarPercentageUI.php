@@ -99,8 +99,6 @@ class LiveVotingBarPercentageUI implements LiveVotingGeneralBarUI
             $calculated_percentage = $this->getVotes() / $this->getMaxVotes() * 100;
         }
 
-        $tpl->setVariable('MAX', $this->getMaxVotes());
-        $tpl->setVariable('PERCENT', $this->getVotes());
         $tpl->setVariable('PERCENT_STYLE', str_replace(',', '.', (string)round($calculated_percentage, 1)));
         if ($this->isShowInPercent()) {
             $tpl->setVariable(

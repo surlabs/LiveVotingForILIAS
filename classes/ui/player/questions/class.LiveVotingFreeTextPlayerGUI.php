@@ -161,7 +161,8 @@ class LiveVotingFreeTextPlayerGUI extends LiveVotingQuestionTypesUI
             $tpl->setCurrentBlock('row');
             $tpl->setVariable('FIELD_ID', $field_id);
             $tpl->setVariable('ROW_CLASS', $answer['text'] !== '' ? ' has-value' : '');
-            $tpl->setVariable('FIELD_LABEL', $plugin->txt('qtype_2_input') . ' ' . ($index + 1));
+            // The group is named by the question, so each field only says which answer it is.
+            $tpl->setVariable('FIELD_LABEL', sprintf($plugin->txt('voter_answer_number'), (string) ($index + 1)));
             $tpl->setVariable('FIELD', $field);
             $tpl->setVariable('VOTE_ID_NAME', $is_multi ? 'vote_multi_line_input[' . $index . '][vote_id]' : 'vote_id');
             $tpl->setVariable('VOTE_ID', $answer['vote_id']);

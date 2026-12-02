@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="{LANGUAGE_DIRECTION}">
+<html lang="{META_CONTENT_LANGUAGE}" dir="{LANGUAGE_DIRECTION}">
 <head>
 	<meta charset="utf-8"/>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
@@ -15,7 +15,7 @@
 	<!-- END css_file -->    <!-- BEGIN js_file -->
 	<script type="text/javascript" src="{JS_FILE}"></script>
 	<!-- END js_file -->
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
 	<!--320-->
 	<link rel="icon" href="./Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/templates/images/icon_xlvo.svg" type="image/x-icon">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,12 +28,12 @@
 	<!-- BEGIN navbar -->
 	<div class="navbar navbar-fixed-top navbar-inverse {NAVBAR_CLASS}">
 		<div class="navbar-header pull-left">
-			<a class="navbar-brand" href="#">
-				<img width="42" src="./Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/templates/images/icon_xlvo_outline.svg">
-			</a>
+			<span class="navbar-brand">
+				<img width="42" src="./Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/templates/images/icon_xlvo_outline.svg" alt="">
+			</span>
 		</div>
 		<div class="navbar-header pull-right">
-			<a class="btn btn-default navbar-btn xlvo-nickname"></a>
+			<a class="btn btn-default navbar-btn xlvo-nickname" style="display: none;"></a>
 			<a class="btn btn-default navbar-btn xlvo-pin" href="./Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/pin.php">{PIN_LABEL}</a>
 		</div>
 	</div>
@@ -42,7 +42,7 @@
 		<!--<p>&nbsp;</p>-->
 		<!--<p>&nbsp;</p>-->
 	<!--</div>-->
-	<div class="lxvo-row">
+	<div class="lxvo-row" role="main">
 		<!--<div class="panel panel-primary">-->
 			<!--<div class="panel-body">-->
 				{MESSAGE}
@@ -55,7 +55,8 @@
 	</div>
 
 	<div class="notification-container" id="notificationContainer"></div>
-	<div style="display: none" aria-live="assertive"></div>
+	<div class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+	<div class="sr-only" id="xlvo_sr_status" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 <!-- BEGIN on_load_code -->
 <script type="text/javascript">

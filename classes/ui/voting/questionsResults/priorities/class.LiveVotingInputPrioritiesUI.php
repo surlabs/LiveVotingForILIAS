@@ -41,6 +41,7 @@ class LiveVotingInputPrioritiesUI extends LiveVotingInputCorrectOrderUI
     public function getHTML(): string
     {
         $bars = new LiveVotingBarCollectionUI();
+        $bars->setRanked(true);
         $total_voters = LiveVotingVote::countVoters($this->player->getActiveVoting(), $this->player->getRoundId());
         $bars->setTotalVoters($total_voters);
         $bars->setShowTotalVoters(true);

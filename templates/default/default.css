@@ -311,12 +311,12 @@ body {
 .notification-close {
   background: none;
   border: none;
-  font-size: 16px;
-  color: #999;
+  font-size: 18px;
+  color: #6b7280;
   cursor: pointer;
   padding: 0;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -330,6 +330,11 @@ body {
   color: #666;
   transform: none;
   box-shadow: none;
+}
+
+.notification-close:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
 }
 
 .notification.fade-out {

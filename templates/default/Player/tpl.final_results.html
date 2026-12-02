@@ -1,9 +1,11 @@
 <div class="xlvo-new-ui xlvo-final-results">
+	<!-- BEGIN header -->
 	<header class="panel-heading xlvo-final-results-header">
 		<span class="glyphicon glyphicon-flag" aria-hidden="true"></span>
 		<h1 class="panel-title">{TITLE}</h1>
 		<p class="xlvo-final-results-info">{INFO}</p>
 	</header>
+	<!-- END header -->
 	<div class="panel-body">
 		<!-- BEGIN own_place -->
 		<p class="xlvo-own-place">{OWN_PLACE}</p>
@@ -12,7 +14,7 @@
 		<ol class="xlvo-podium">
 			<!-- BEGIN podium_place -->
 			<li class="xlvo-podium-place xlvo-podium-place-{PLACE}{ROW_CLASS}">
-				<span class="xlvo-podium-name">{PLAYER}</span>
+				<span class="xlvo-podium-name">{PLAYER}{OWN_MARK}</span>
 				<span class="xlvo-podium-points">{POINTS} {POINTS_UNIT}</span>
 				<span class="xlvo-podium-step" aria-hidden="true">{PLACE}</span>
 			</li>

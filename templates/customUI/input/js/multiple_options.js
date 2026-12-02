@@ -29,6 +29,53 @@ const xlvoForms = {
         }
         
         $(this.hiddenId).val(jsonString);
+        this.labelRows();
+    },
+
+    /**
+     * The option fields have no visible label of their own: name each one after the form field and its position,
+     * e.g. "Options 2", "Order 3" / "Text 3".
+     */
+    lng: {add: 'Add after %s', remove: 'Remove %s', up: 'Move %s up', down: 'Move %s down'},
+
+    setTranslations: function (translations) {
+        this.lng = Object.assign({}, this.lng, translations);
+    },
+
+    /**
+     * Each row action says which option it acts on ("Remove Options 2").
+     */
+    labelActions: function (row, name) {
+        const lng = this.lng;
+        $(row).find('.action-buttons button').each(function () {
+            const match = (this.getAttribute('onclick') || '').match(/'(add|remove|up|down)'/);
+            if (!match || !lng[match[1]]) {
+                return;
+            }
+            const text = lng[match[1]].replace('%s', name);
+            $(this).find('.sr-only').text(text);
+            this.setAttribute('title', text);
+        });
+    },
+
+    labelRows: function () {
+        if (!this.parent) {
+            return;
+        }
+        // The form field is a fieldset.c-input whose own label names the whole list of options.
+        const label = $.trim(this.parent.closest('.c-input').children('label').first().clone()
+            .children('.asterisk, .sr-only').remove().end().text());
+        const self = this;
+        this.parent.find('.multiple-input, .multiple-input-cm').each(function (i) {
+            const name = $.trim(label + ' ' + (i + 1));
+            $(this).find('.option-input').attr('aria-label', name);
+            self.labelActions(this, name);
+        });
+        this.parent.find('.order-input-container').each(function (i) {
+            $(this).find('.order-input').attr('aria-label', $.trim((self.number_input_label || label) + ' ' + (i + 1)));
+            $(this).find('.option-input').attr('aria-label', $.trim((self.text_input_label || label) + ' ' + (i + 1)));
+            self.labelActions(this, $.trim((self.text_input_label || label) + ' ' + (i + 1)));
+        });
     },
 
     initMultipleInputs: function (id) {
@@ -54,6 +101,7 @@ const xlvoForms = {
             this.parent.append(this.addMultipleInput(1, 0));
         }
 
+        this.labelRows();
         this.parent.off('keyup.multipleInputs', ".multiple-input .option-input");
         this.parent.on('keyup.multipleInputs', ".multiple-input .option-input", () => this.updateMultipleInputs());
     },
@@ -140,6 +188,8 @@ const xlvoForms = {
     },
 
     initCorrectOrder: function (id, number_input_label = "Order", text_input_label = "Text") {
+        this.number_input_label = $('<div>').html(number_input_label).text();
+        this.text_input_label = $('<div>').html(text_input_label).text();
         this.inputSelector = "#" + id + " .baseInput";
         this.hiddenId = this.inputSelector;
         this.parent = $(this.inputSelector).parent();
@@ -165,6 +215,7 @@ const xlvoForms = {
             this.parent.append(this.addCorrectOrderInput(1, 0, 1, number_input_label, text_input_label));
         }
 
+        this.labelRows();
         this.parent.off('keyup.correctOrder', ".order-input-container .option-input, .order-input-container .order-input");
         this.parent.on('keyup.correctOrder change.correctOrder', ".order-input-container .option-input, .order-input-container .order-input", () => this.updateOrderInputs());
     },
@@ -291,6 +342,7 @@ const xlvoForms = {
             this.parent.append(newInput);
         }
 
+        this.labelRows();
         this.parent.off('keyup.multipleInputsCM', ".multiple-input-cm .option-input");
         this.parent.off('change.multipleInputsCM', ".multiple-input-cm .correct-checkbox");
 
