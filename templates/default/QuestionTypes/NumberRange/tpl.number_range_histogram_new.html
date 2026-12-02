@@ -4,17 +4,18 @@
 		<span class="xlvo-bar-stat-badge">{MEAN}</span>
 		<span class="xlvo-bar-stat-badge">{MEDIAN}</span>
 	</div>
-	<div class="xlvo-histogram" role="img" aria-label="{AXIS_CAPTION}">
+	<div class="xlvo-histogram" role="list" aria-label="{AXIS_CAPTION}">
 		<!-- BEGIN bin -->
-		<div class="xlvo-hist-col">
-			<div class="xlvo-hist-plot">
+		<div class="xlvo-hist-col" role="listitem">
+			<span class="sr-only">{LABEL}: {COUNT}</span>
+			<div class="xlvo-hist-plot" aria-hidden="true">
 				<div class="xlvo-hist-bar{EMPTY_CLASS}" style="height: {HEIGHT}%;">
 					<span class="xlvo-hist-count">{COUNT}</span>
 				</div>
 			</div>
-			<div class="xlvo-hist-label">{LABEL}</div>
+			<div class="xlvo-hist-label" aria-hidden="true">{LABEL}</div>
 		</div>
 		<!-- END bin -->
 	</div>
-	<div class="xlvo-hist-caption">{AXIS_CAPTION}</div>
+	<div class="xlvo-hist-caption" aria-hidden="true">{AXIS_CAPTION}</div>
 </div>

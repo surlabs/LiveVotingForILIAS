@@ -186,6 +186,7 @@ class LiveVotingDisplayPlayerUI
         $this->tpl->setVariable('OBJ_ID', $this->liveVoting->getId());
         $this->tpl->setVariable('FROZEN', $player->isFrozen());
         $this->tpl->setVariable('PIN', $this->liveVoting->getPin());
+        $this->tpl->setVariable('QR_LABEL', $this->pl->txt('player_show_qr'));
         if ($this->liveVoting->isShowAttendees()) {
             $this->tpl->setCurrentBlock('attendees');
             $this->tpl->setVariable('ONLINE_TEXT', vsprintf(ilLiveVotingPlugin::getInstance()->txt("start_online"), [LiveVotingVoter::countVoters($player->getId())]));
@@ -339,6 +340,8 @@ class LiveVotingDisplayPlayerUI
             $tpl->setVariable('POINTS_UNIT', $pl->txt('scoreboard_points_unit'));
             if ($own_identifier !== null && (string) $player['identifier'] === $own_identifier) {
                 $tpl->setVariable('ROW_CLASS', ' is-own');
+                // The own row is not marked by colour alone.
+                $tpl->setVariable('OWN_MARK', ' <span class="xlvo-own-mark">' . htmlspecialchars($pl->txt('scoreboard_you'), ENT_QUOTES) . '</span>');
             }
             $html .= $tpl->get();
         }
@@ -374,8 +377,10 @@ class LiveVotingDisplayPlayerUI
         $players = array_values(LiveVotingPlayer::getPlayersForScoreboard($live_voting->getPlayer()));
 
         if ($with_header) {
+            $tpl->setCurrentBlock('header');
             $tpl->setVariable('TITLE', $pl->txt('challenge_final_results'));
             $tpl->setVariable('INFO', $pl->txt('challenge_final_info'));
+            $tpl->parseCurrentBlock();
         }
 
         if ($own_identifier !== null) {
@@ -403,6 +408,8 @@ class LiveVotingDisplayPlayerUI
             $tpl->setVariable('POINTS_UNIT', $pl->txt('scoreboard_points_unit'));
             if ($own_identifier !== null && (string) $player['identifier'] === $own_identifier) {
                 $tpl->setVariable('ROW_CLASS', ' is-own');
+                // The own row is not marked by colour alone.
+                $tpl->setVariable('OWN_MARK', ' <span class="xlvo-own-mark">' . htmlspecialchars($pl->txt('scoreboard_you'), ENT_QUOTES) . '</span>');
             }
             $tpl->parseCurrentBlock();
         }

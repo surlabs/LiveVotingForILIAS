@@ -147,6 +147,10 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
         }
         $template->setVariable('SLIDER_VALUE', $value);
 
+        // The slider buttons are shared by both UIs and need a name in both.
+        $template->setVariable('DECREASE_LABEL', ilLiveVotingPlugin::getInstance()->txt('voter_decrease_value'));
+        $template->setVariable('INCREASE_LABEL', ilLiveVotingPlugin::getInstance()->txt('voter_increase_value'));
+
         if ($is_new_ui) {
             $plugin = ilLiveVotingPlugin::getInstance();
             $unit = (int) $this->getPlayer()->getActiveVotingObject()->isPercentage() === 1 ? ' %' : '';

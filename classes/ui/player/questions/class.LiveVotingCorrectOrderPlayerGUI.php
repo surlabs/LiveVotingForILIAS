@@ -25,6 +25,7 @@ use LiveVoting\questions\LiveVotingQuestionOption;
 use LiveVoting\UI\Voting\Bar\LiveVotingBarMovableUI;
 use LiveVoting\Utils\LiveVotingJs;
 use LiveVoting\Utils\ParamManager;
+use LiveVoting\Utils\LiveVotingUtils;
 use LiveVoting\votings\LiveVoting;
 use LiveVoting\votings\LiveVotingVote;
 
@@ -211,18 +212,18 @@ class LiveVotingCorrectOrderPlayerGUI extends LiveVotingQuestionTypesUI
         $b = ilLinkButton::getInstance();
         $b->setId(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER);
         if (array_key_exists(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER, $states) && $states[self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER]) {
-            $b->setCaption('<span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span>', false);
+            $b->setCaption(LiveVotingUtils::getIconCaption('eye-open', ilLiveVotingPlugin::getInstance()->txt('player_hide_correct_order')), false);
         } else {
-            $b->setCaption('<span class="glyphicon glyphicon-eye-close" aria-hidden="true"></span>', false);
+            $b->setCaption(LiveVotingUtils::getIconCaption('eye-close', ilLiveVotingPlugin::getInstance()->txt('player_show_correct_order')), false);
         }
 
 
         $t = ilLinkButton::getInstance();
         $t->setId(self::BUTTON_TOGGLE_PERCENTAGE);
         if (array_key_exists(self::BUTTON_TOGGLE_PERCENTAGE, $states) && $states[self::BUTTON_TOGGLE_PERCENTAGE]) {
-            $t->setCaption(' %', false);
+            $t->setCaption(LiveVotingUtils::getIconCaption('stats', ilLiveVotingPlugin::getInstance()->txt('player_toggle_percentage')), false);
         } else {
-            $t->setCaption('<span class="glyphicon glyphicon-user" aria-hidden="true"></span>', false);
+            $t->setCaption(LiveVotingUtils::getIconCaption('user', ilLiveVotingPlugin::getInstance()->txt('player_toggle_percentage')), false);
         }
 
         return array($b, $t);

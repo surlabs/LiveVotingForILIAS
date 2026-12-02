@@ -21,6 +21,7 @@ declare(strict_types=1);
 
 use LiveVoting\platform\LiveVotingException;
 use LiveVoting\Utils\LiveVotingJs;
+use LiveVoting\Utils\LiveVotingUtils;
 
 
 /**
@@ -81,22 +82,22 @@ class LiveVotingPrioritiesPlayerGUI extends LiveVotingCorrectOrderPlayerGUI
 
 
     /**
+     * The new UI always sorts the results by points, so it has no button; the classic UI keeps its sort toggle.
      * @return array
      */
     public function getButtonInstances(): array
     {
-        if (!$this->getPlayer()->isShowResults()) {
+        if ($this->isUsingNewUI() || !$this->getPlayer()->isShowResults()) {
             return array();
         }
         $states = $this->getButtonsStates();
         $b = ilLinkButton::getInstance();
         $b->setId(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER);
         if (array_key_exists(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER, $states) && $states[self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER]) {
-            $b->setCaption('<span class="glyphicon glyphicon-align-left"></span>', false);
+            $b->setCaption(LiveVotingUtils::getIconCaption('align-left', ilLiveVotingPlugin::getInstance()->txt('player_hide_correct_order')), false);
         } else {
-            $b->setCaption('<span class="glyphicon glyphicon-sort-by-attributes-alt"></span>', false);
+            $b->setCaption(LiveVotingUtils::getIconCaption('sort-by-attributes-alt', ilLiveVotingPlugin::getInstance()->txt('player_show_correct_order')), false);
         }
-
 
         return array($b);
     }

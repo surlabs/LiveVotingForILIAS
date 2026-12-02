@@ -88,6 +88,7 @@ class LiveVotingBarMovableUI implements LiveVotingGeneralBarUI
                     $this->tpl->setVariable('OPTION_LETTER', $xlvoOption->getCipher());
                 }
                 $this->tpl->setVariable('OPTION', $xlvoOption->getTextForPresentation());
+                $this->setMoveLabels($xlvoOption);
                 $this->tpl->parseCurrentBlock();
                 $i++;
             }
@@ -99,12 +100,27 @@ class LiveVotingBarMovableUI implements LiveVotingGeneralBarUI
                     $this->tpl->setVariable('OPTION_LETTER', $xlvoOption->getCipher());
                 }
                 $this->tpl->setVariable('OPTION', $xlvoOption->getTextForPresentation());
+                $this->setMoveLabels($xlvoOption);
                 $this->tpl->parseCurrentBlock();
                 $i++;
             }
         }
 
         return $this->tpl->get();
+    }
+
+
+    /**
+     * The arrow buttons are the keyboard alternative to dragging, so their names say which item they move.
+     */
+    private function setMoveLabels(LiveVotingQuestionOption $option): void
+    {
+        $plugin = ilLiveVotingPlugin::getInstance();
+        $plain_option = htmlspecialchars(trim(strip_tags($option->getTextForPresentation())), ENT_QUOTES, 'UTF-8');
+
+        $this->tpl->setVariable('PLAIN_OPTION', $plain_option);
+        $this->tpl->setVariable('MOVE_UP_LABEL', sprintf($plugin->txt('voter_move_up'), $plain_option));
+        $this->tpl->setVariable('MOVE_DOWN_LABEL', sprintf($plugin->txt('voter_move_down'), $plain_option));
     }
 
 

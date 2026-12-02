@@ -351,7 +351,7 @@ voter_select_option_first#:#Bitte wählen Sie zuerst eine Option aus.
 voter_select_options_first#:#Bitte wählen Sie mindestens eine Option aus.
 voter_submit_answer#:#Antwort abschicken
 voter_hint_number_range#:#Verschieben Sie den Regler oder nutzen Sie die Schaltflächen, um einen Wert festzulegen (%s – %s).
-voter_hint_priorities#:#Ziehen Sie die Einträge, um sie neu zu ordnen (1 ist die höchste Priorität).
+voter_hint_priorities#:#Ziehen Sie die Einträge oder nutzen Sie die Pfeil-Schaltflächen, um sie neu zu ordnen (1 ist die höchste Priorität).
 voter_submit_ranking#:#Rangfolge abschicken
 voter_free_text_placeholder#:#Ihre Antwort
 voter_remove_answer#:#Diese Antwort entfernen
@@ -361,10 +361,23 @@ voter_hint_free_text_multi#:#Geben Sie unten Ihre Antwort(en) ein. Mit Enter fü
 voter_hint_free_text_multi_area#:#Geben Sie unten Ihre Antwort(en) ein. Über die Schaltfläche fügen Sie weitere hinzu.
 voter_enter_answer_first#:#Bitte geben Sie mindestens eine Antwort ein.
 voter_submit_answers#:#Antworten abschicken
-voter_hint_correct_order#:#Ziehen Sie die Einträge in die richtige Reihenfolge.
+voter_hint_correct_order#:#Ziehen Sie die Einträge oder nutzen Sie die Pfeil-Schaltflächen, um sie in die richtige Reihenfolge zu bringen.
 voter_submit_order#:#Reihenfolge abschicken
 results_participants#:#Teilnehmende
 voter_submitting#:#Wird gesendet…
+voter_time_up#:#Die Zeit ist abgelaufen
+voter_move_up#:#Nach oben verschieben: %s
+voter_move_down#:#Nach unten verschieben: %s
+voter_moved_to_position#:#%1$s: Position %2$s von %3$s
+start_remove_participant#:#%s entfernen
+player_previous_question#:#Vorherige Frage
+player_next_question#:#Nächste Frage
+player_fullscreen#:#Vollbild
+player_exit_fullscreen#:#Vollbild beenden
+player_toggle_percentage#:#Zwischen Stimmenzahl und Prozent wechseln
+player_show_correct_order#:#Richtige Reihenfolge anzeigen
+player_hide_correct_order#:#Richtige Reihenfolge ausblenden
+player_show_qr#:#QR-Code anzeigen
 voter_nickname_input#:#Spitzname
 scoreboard_points_unit#:#PKT.
 results_hidden#:#Ergebnisse sind ausgeblendet
@@ -383,7 +396,7 @@ voting_type_7#:#WordCloud
 voting_type_7_info#:#Benutzer geben einzelne Wörter ein, die als Wortwolke angezeigt werden
 voter_word_cloud_placeholder#:#Ein Wort
 voter_word_cloud_space_hint#:#Ein Wort pro Antwort: Ein Leerzeichen beginnt die nächste.
-voter_hint_word_cloud#:#Ein Wort pro Antwort. Mit Enter fügen Sie weitere hinzu.
+voter_hint_word_cloud#:#Ein Wort pro Antwort. Mit Enter oder Leertaste beginnen Sie die nächste.
 qtype_7_unique_words#:#Verschiedene
 qtype_7_vote#:#%s Stimme
 qtype_7_votes#:#%s Stimmen
@@ -394,3 +407,21 @@ qtype_7_overflow_many#:#%s Antworten passen nicht auf den Bildschirm
 voting_style_word_cloud_blocked#:#Dieses Objekt enthält WordCloud-Fragen, die es nur im neuen Stil gibt. Löschen Sie sie, um zum klassischen Stil zu wechseln.
 qtype_7_one_word_per_answer#:#ein Wort pro Antwort
 qtype_7_results_caption#:#Je häufiger eine Antwort gegeben wird, desto größer erscheint sie
+categorize_remove#:#%s entfernen
+categorize_category_of#:#Kategorie für %s
+categorize_move#:#Verschieben
+categorize_move_label#:#%s verschieben
+categorize_uncategorized#:#Nicht kategorisiert
+categorize_moved#:#%1$s nach %2$s verschoben
+voter_decrease_value#:#Wert verringern
+voter_increase_value#:#Wert erhöhen
+scoreboard_you#:#(du)
+voter_answer_number#:#Antwort %s
+voter_close_notification#:#Hinweis schließen
+voter_nickname_removed#:#Die Moderation hat Sie aus der Abstimmung entfernt. Geben Sie einen Spitznamen ein, um wieder teilzunehmen.
+qr_code_alt#:#QR-Code zur Teilnahme an der Abstimmung
+editor_option_add#:#Nach %s hinzufügen
+editor_option_remove#:#%s entfernen
+editor_option_up#:#%s nach oben verschieben
+editor_option_down#:#%s nach unten verschieben
+voter_loading#:#Wird geladen…

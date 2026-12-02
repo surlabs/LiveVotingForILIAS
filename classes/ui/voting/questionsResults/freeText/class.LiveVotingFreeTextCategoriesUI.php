@@ -111,7 +111,12 @@ class LiveVotingInputFreeTextCategoriesUI
             $cat_tpl->setVariable('ID', $cat_id);
             $cat_tpl->setVariable('TITLE', $data['title']);
             if ($this->isRemovable()) {
-                $cat_tpl->touchBlock('remove_button');
+                $cat_tpl->setCurrentBlock('remove_button');
+                $cat_tpl->setVariable('REMOVE_LABEL', htmlspecialchars(sprintf(
+                    ilLiveVotingPlugin::getInstance()->txt('categorize_remove'),
+                    strip_tags((string) $data['title'])
+                ), ENT_QUOTES, 'UTF-8'));
+                $cat_tpl->parseCurrentBlock();
             }
 
             $cat_tpl->setVariable('VOTES', $data['votes']->getHTML());

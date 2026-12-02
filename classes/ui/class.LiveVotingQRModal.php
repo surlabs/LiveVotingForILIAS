@@ -59,6 +59,7 @@ class LiveVotingQRModal
             $template->setVariable('PIN', (string) $liveVoting->getPin());
             $template->setVariable('QR_CODE', $liveVoting->getQRCode($param_manager->getRefId(), 720));
             $template->setVariable('SHORTLINK', htmlspecialchars($short_link, ENT_QUOTES, 'UTF-8'));
+            $template->setVariable('QR_ALT', htmlspecialchars(ilLiveVotingPlugin::getInstance()->txt('qr_code_alt'), ENT_QUOTES, 'UTF-8'));
             $modal_body = $template->get();
         } else {
             $link = '<span class="label label-default xlvo-label-url resize">' . $liveVoting->getShortLink($param_manager->getRefId()) . '</span>';

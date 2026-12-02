@@ -2,13 +2,17 @@
 <!-- BEGIN voted -->
 <p>{YOUR_ORDER}</p>
 <!-- END voted -->
-<ul id="lvo_bar_movable" class="list-group">
+<ol id="lvo_bar_movable" class="list-group">
 	<!-- BEGIN option -->
-	<li class="list-group-item list-group-item-heading">
+	<li class="list-group-item list-group-item-heading" data-xlvo-label="{PLAIN_OPTION}">
 
 		<div class="option-list"><div class="option-letter">{OPTION_LETTER}</div>{OPTION}</div>
 		<input class="lvo_bar_movable_item" type="hidden" name="id[]" value="{ID}">
-		<div class="move-helper"><span class="glyphicon glyphicon-resize-vertical"></span></div>
+		<div class="move-helper" aria-hidden="true"><span class="glyphicon glyphicon-resize-vertical"></span></div>
+		<div class="xlvo-move-buttons">
+			<button type="button" class="xlvo-move-btn xlvo-move-up" aria-label="{MOVE_UP_LABEL}"><span class="glyphicon glyphicon-chevron-up" aria-hidden="true"></span></button>
+			<button type="button" class="xlvo-move-btn xlvo-move-down" aria-label="{MOVE_DOWN_LABEL}"><span class="glyphicon glyphicon-chevron-down" aria-hidden="true"></span></button>
+		</div>
 	</li>
 	<!-- END option -->
-</ul>
+</ol>

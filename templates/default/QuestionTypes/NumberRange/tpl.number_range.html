@@ -1,6 +1,6 @@
-<script src="./Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/templates/js/QuestionTypes/NumberRange/xlvoNumberRange.js?v=3"></script>
+<script src="./Customizing/global/plugins/Services/Repository/RepositoryObject/LiveVoting/templates/js/QuestionTypes/NumberRange/xlvoNumberRange.js?v=4"></script>
 <div class="xlvo-number-range">
-	<p class="xlvo-voter-type-hint">{VOTER_HINT}</p>
+	<p id="xlvo_number_range_hint" class="xlvo-voter-type-hint">{VOTER_HINT}</p>
 	<form id="{FORM_ID}" class="xlvo-number-range-form{FORM_CLASS}" action="{ACTION}" method="post" data-xlvo-submit-text="{SUBMIT_TEXT}">
 		<div class="xlvo-number-range-panel">
 			<div class="well xlvo-number-range-value">
@@ -8,8 +8,8 @@
 			</div>
 
 			<div class="xlvo-number-range-steppers">
-				<button type="button" id="btn-slider-left" class="btn btn-default" aria-label="Decrease value"><i class="glyphicon glyphicon-minus"></i></button>
-				<button type="button" id="btn-slider-right" class="btn btn-default" aria-label="Increase value"><i class="glyphicon glyphicon-plus"></i></button>
+				<button type="button" id="btn-slider-left" class="btn btn-default" aria-label="{DECREASE_LABEL}"><i class="glyphicon glyphicon-minus" aria-hidden="true"></i></button>
+				<button type="button" id="btn-slider-right" class="btn btn-default" aria-label="{INCREASE_LABEL}"><i class="glyphicon glyphicon-plus" aria-hidden="true"></i></button>
 			</div>
 
 			<div class="xlvo-number-range-slider">
@@ -17,6 +17,7 @@
 						id="slider"
 						name="user_selected_number"
 						data-slider-id="ext1-slider"
+						data-slider-labelledby="xlvo_question_title"
 						data-provide="slider"
 						type="text"
 						data-slider-min="{SLIDER_MIN}"

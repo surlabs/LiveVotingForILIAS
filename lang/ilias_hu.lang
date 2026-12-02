@@ -351,7 +351,7 @@ voter_select_option_first#:#Kérjük, először válasszon egy lehetőséget.
 voter_select_options_first#:#Kérjük, válasszon legalább egy lehetőséget.
 voter_submit_answer#:#Válasz elküldése
 voter_hint_number_range#:#Húzza el a csúszkát, vagy használja a gombokat az érték beállításához (%s – %s).
-voter_hint_priorities#:#Húzza az elemeket az átrendezéshez (az 1 a legmagasabb prioritás).
+voter_hint_priorities#:#Húzza az elemeket, vagy használja a nyíl gombokat az átrendezéshez (az 1 a legmagasabb prioritás).
 voter_submit_ranking#:#Rangsor elküldése
 voter_free_text_placeholder#:#Az Ön válasza
 voter_remove_answer#:#Válasz eltávolítása
@@ -361,10 +361,23 @@ voter_hint_free_text_multi#:#Írja be a válasz(ok)at alább. Továbbiakat az En
 voter_hint_free_text_multi_area#:#Írja be a válasz(ok)at alább. Továbbiakat a gombbal adhat hozzá.
 voter_enter_answer_first#:#Kérjük, adjon meg legalább egy választ.
 voter_submit_answers#:#Válaszok elküldése
-voter_hint_correct_order#:#Húzza az elemeket a helyes sorrendbe.
+voter_hint_correct_order#:#Húzza az elemeket, vagy használja a nyíl gombokat a helyes sorrend beállításához.
 voter_submit_order#:#Sorrend elküldése
 results_participants#:#Résztvevők
 voter_submitting#:#Küldés…
+voter_time_up#:#Lejárt az idő
+voter_move_up#:#Mozgatás felfelé: %s
+voter_move_down#:#Mozgatás lefelé: %s
+voter_moved_to_position#:#%1$s: %2$s. hely (%3$s közül)
+start_remove_participant#:#%s eltávolítása
+player_previous_question#:#Előző kérdés
+player_next_question#:#Következő kérdés
+player_fullscreen#:#Teljes képernyő
+player_exit_fullscreen#:#Kilépés a teljes képernyőből
+player_toggle_percentage#:#Váltás a szavazatszám és a százalék között
+player_show_correct_order#:#Helyes sorrend megjelenítése
+player_hide_correct_order#:#Helyes sorrend elrejtése
+player_show_qr#:#QR-kód megjelenítése
 voter_nickname_input#:#Becenév
 scoreboard_points_unit#:#PONT
 results_hidden#:#Az eredmények rejtve vannak
@@ -383,7 +396,7 @@ voting_type_7#:#Szófelhő
 voting_type_7_info#:#Egyes szavak adhatók meg, szófelhőként jelennek meg.
 voter_word_cloud_placeholder#:#Egy szó
 voter_word_cloud_space_hint#:#Válaszonként egy szó: a szóköz újat kezd.
-voter_hint_word_cloud#:#Válaszonként egy szó. Továbbiakat az Enter billentyűvel adhat hozzá.
+voter_hint_word_cloud#:#Válaszonként egy szó. A következőt az Enter vagy a szóköz billentyűvel kezdheti.
 qtype_7_unique_words#:#Különböző
 qtype_7_vote#:#%s szavazat
 qtype_7_votes#:#%s szavazat
@@ -394,3 +407,21 @@ qtype_7_overflow_many#:#%s válasz nem fér el a képernyőn
 voting_style_word_cloud_blocked#:#Ez az objektum szófelhő kérdéseket tartalmaz, amelyek csak az új stílusban léteznek. Törölje őket a klasszikus stílusra váltáshoz.
 qtype_7_one_word_per_answer#:#válaszonként egy szó
 qtype_7_results_caption#:#Minél gyakrabban adják meg a választ, annál nagyobb
+categorize_remove#:#%s eltávolítása
+categorize_category_of#:#Kategória ehhez: %s
+categorize_move#:#Áthelyezés
+categorize_move_label#:#%s áthelyezése
+categorize_uncategorized#:#Nincs kategorizálva
+categorize_moved#:#%1$s áthelyezve ide: %2$s
+voter_decrease_value#:#Érték csökkentése
+voter_increase_value#:#Érték növelése
+scoreboard_you#:#(te)
+voter_answer_number#:#%s. válasz
+voter_close_notification#:#Értesítés bezárása
+voter_nickname_removed#:#Az előadó eltávolította Önt a szavazásból. Adjon meg egy becenevet az újbóli csatlakozáshoz.
+qr_code_alt#:#QR-kód a szavazáshoz való csatlakozáshoz
+editor_option_add#:#Hozzáadás ez után: %s
+editor_option_remove#:#%s eltávolítása
+editor_option_up#:#%s mozgatása felfelé
+editor_option_down#:#%s mozgatása lefelé
+voter_loading#:#Betöltés…

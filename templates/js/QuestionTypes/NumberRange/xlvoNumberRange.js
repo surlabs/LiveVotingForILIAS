@@ -27,6 +27,25 @@ var xlvoNumberRange = {
         numberDisplay.text(oldText.concat(this.percentageSign));
         slider = slider.bootstrapSlider();
 
+        // The handle is named by the question and described by the hint; its value text carries the unit.
+        var unit = this.percentageSign;
+        $("#ext1-slider .min-slider-handle").attr("aria-describedby", "xlvo_number_range_hint");
+        slider.bootstrapSlider("setAttribute", "formatter", function (value) {
+            return String(value).concat(unit);
+        });
+        slider.bootstrapSlider("setValue", slider.bootstrapSlider("getValue"), false, false);
+
+        // The +/- buttons keep the focus, so the new value is announced once the presses stop.
+        var announceTimeout = null;
+        var announceValue = function () {
+            window.clearTimeout(announceTimeout);
+            announceTimeout = window.setTimeout(function () {
+                if (window.xlvoVoter && xlvoVoter.announce) {
+                    xlvoVoter.announce(String(slider.bootstrapSlider("getValue")).concat(unit));
+                }
+            }, 400);
+        };
+
         slider.change(
             function (changedValues) {
                 $("#number-display").text(String(changedValues.value.newValue).concat(this.percentageSign));
@@ -39,6 +58,7 @@ var xlvoNumberRange = {
             var sliderValue = slider.bootstrapSlider("getValue");
             if (slider.bootstrapSlider("getAttribute", "min") < sliderValue) {
                 slider.bootstrapSlider("setValue", sliderValue - step, false, true);
+                announceValue();
             }
         }.bind(slider);
 
@@ -46,6 +66,7 @@ var xlvoNumberRange = {
             var sliderValue = slider.bootstrapSlider("getValue");
             if (slider.bootstrapSlider("getAttribute", "max") > sliderValue) {
                 slider.bootstrapSlider("setValue", sliderValue + step, false, true);
+                announceValue();
             }
         }.bind(slider);
 

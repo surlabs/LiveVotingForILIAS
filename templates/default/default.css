@@ -311,12 +311,12 @@ body {
 .notification-close {
   background: none;
   border: none;
-  font-size: 16px;
-  color: #999;
+  font-size: 18px;
+  color: #6b7280;
   cursor: pointer;
   padding: 0;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -330,6 +330,11 @@ body {
   color: #666;
   transform: none;
   box-shadow: none;
+}
+
+.notification-close:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
 }
 
 .notification.fade-out {
@@ -423,4 +428,31 @@ body {
 
 .zoom-action:hover {
   cursor: pointer;
+}
+
+/* Classic UI: lists and move buttons shared with the new UI (new_ui.css restyles them there) */
+#lvo_bar_movable,
+.xlvo-solution-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#lvo_bar_movable .xlvo-move-buttons {
+    display: inline-flex;
+    float: right;
+    gap: 4px;
+}
+
+#lvo_bar_movable .xlvo-move-btn {
+    background: #fff;
+    border: 1px solid #6b7280;
+    border-radius: 4px;
+    color: #374151;
+    min-height: 24px;
+    min-width: 24px;
+}
+
+#lvo_bar_movable .xlvo-move-btn:disabled {
+    opacity: 0.5;
 }

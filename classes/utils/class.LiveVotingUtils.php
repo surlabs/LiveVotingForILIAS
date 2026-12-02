@@ -32,6 +32,29 @@ use LiveVoting\questions\LiveVotingQuestionOption;
 class LiveVotingUtils
 {
     /**
+     * Caption for a button that only shows an icon: the icon is hidden from screen readers and the label is read instead.
+     */
+    public static function getIconCaption(string $glyph, string $label): string
+    {
+        return '<span class="glyphicon glyphicon-' . $glyph . '" aria-hidden="true"></span>'
+            . '<span class="sr-only">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</span>';
+    }
+
+    /**
+     * JS call that hands the option editor its translated row actions ("Remove Options 2"…).
+     */
+    public static function getFormTranslationsJs(): string
+    {
+        $plugin = \ilLiveVotingPlugin::getInstance();
+        $translations = [];
+        foreach (['add', 'remove', 'up', 'down'] as $action) {
+            $translations[$action] = $plugin->txt('editor_option_' . $action);
+        }
+
+        return 'xlvoForms.setTranslations(' . json_encode($translations, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) . ');';
+    }
+
+    /**
      * @throws Exception
      */
     public static function getTime(): int
