@@ -19,7 +19,7 @@
 
 $id = 'xlvo';
 
-$version = '11.0.2';
+$version = '11.0.3';
 
 $ilias_min_version = '11.0';
 $ilias_max_version = '11.999';
