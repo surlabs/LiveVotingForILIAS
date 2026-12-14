@@ -451,6 +451,7 @@ body {
     color: #374151;
     min-height: 24px;
     min-width: 24px;
+    width: auto;
 }
 
 #lvo_bar_movable .xlvo-move-btn:disabled {
