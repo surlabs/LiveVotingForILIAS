@@ -295,11 +295,11 @@ body.xlvo-new-ui-page .xlvo-voter-loading .xlvo_loader {
 }
 
 .xlvo-new-ui#xlvo-voter-header .description {
-    color: var(--xlvo-new-muted);
-    font-size: 15px;
+    color: #101828;
+    font-size: 20px;
     font-weight: 400;
     line-height: 1.4;
-    margin: 10px 0 0;
+    margin: 12px 0 0;
 }
 
 .xlvo-new-ui#xlvo-voter-header .description p {
