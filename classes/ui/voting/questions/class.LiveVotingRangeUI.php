@@ -119,7 +119,7 @@ class LiveVotingRangeUI
                 ->withOption('0', $this->plugin->txt('qtype_6_display_mode_nr_0'))
                 ->withOption('2', $this->plugin->txt('qtype_6_display_mode_nr_2'))
                 ->withOption('1', $this->plugin->txt('qtype_6_display_mode_nr_1'))
-                ->withValue(isset($this->question) ? (string)$this->question->getAltResultDisplayMode() : "0");
+                ->withValue(isset($this->question) ? (string) $this->question->getAltResultDisplayMode() : "0");
 
             $form_answers["minimum"] = $this->factory->input()->field()->numeric(
                 $this->plugin->txt('qtype_6_option_range_start'),
@@ -189,13 +189,13 @@ class LiveVotingRangeUI
 
             $question->setTitle($question_data["title"] ?? null);
             $question->setQuestion(ilRTE::_replaceMediaObjectImageSrc($question_data["question"]));
-            $question->setPercentage($answers_data["percentages"] ? (bool)$answers_data["percentages"] : false);
-            $question->setAltResultDisplayMode($answers_data["display_mode"] ? (int)$answers_data["display_mode"] : 0);
-            $question->setStartRange($answers_data["minimum"] ? (int)$answers_data["minimum"] : 0);
-            $question->setEndRange($answers_data["maximum"] ? (int)$answers_data["maximum"] : 100);
-            $question->setStepRange($answers_data["step"] ? (int)$answers_data["step"] : 1);
+            $question->setPercentage($answers_data["percentages"] ? (bool) $answers_data["percentages"] : false);
+            $question->setAltResultDisplayMode($answers_data["display_mode"] ? (int) $answers_data["display_mode"] : 0);
+            $question->setStartRange($answers_data["minimum"] ? (int) $answers_data["minimum"] : 0);
+            $question->setEndRange($answers_data["maximum"] ? (int) $answers_data["maximum"] : 100);
+            $question->setStepRange($answers_data["step"] ? (int) $answers_data["step"] : 1);
 
-            $id = ilObject::_lookupObjId((int)$_GET['ref_id']);
+            $id = ilObject::_lookupObjId((int) $_GET['ref_id']);
             $question->setObjId($id);
 
             if (empty($question->getOptions())) {

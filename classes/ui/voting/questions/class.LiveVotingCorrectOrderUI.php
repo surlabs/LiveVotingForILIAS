@@ -211,7 +211,7 @@ class LiveVotingCorrectOrderUI
                 $question = $question_id ? LiveVotingQuestion::loadQuestionById($question_id) : LiveVotingQuestion::loadNewQuestion("CorrectOrder");
                 $question->setTitle($question_data["title"] ?? null);
                 $question->setQuestion(ilRTE::_replaceMediaObjectImageSrc($question_data["question"]));
-                $question->setColumns((int)($question_data["columns"] ?? 0));
+                $question->setColumns((int) ($question_data["columns"] ?? 0));
                 $question->setRandomiseOptionSequence($answers_data["shuffle"] ?? false);
 
                 $old_options = $question->getOptions();
@@ -277,7 +277,7 @@ class LiveVotingCorrectOrderUI
                 }
 
                 $question->setOptions($old_options);
-                $id = ilObject::_lookupObjId((int)$_GET['ref_id']);
+                $id = ilObject::_lookupObjId((int) $_GET['ref_id']);
                 $question->setObjId($id);
                 $this->question = $question;
 

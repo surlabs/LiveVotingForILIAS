@@ -41,11 +41,11 @@ class LiveVotingNumberRangeQuestion extends LiveVotingQuestion
         parent::__construct($data);
 
         if ($data !== null) {
-            $this->percentage = (bool)$data["percentage"];
-            $this->start_range = (int)$data["start_range"];
-            $this->end_range = (int)$data["end_range"];
-            $this->step_range = (int)$data["step_range"];
-            $this->alt_result_display_mode = isset($data["alt_result_display_mode"]) ? (int)$data["alt_result_display_mode"] : null;
+            $this->percentage = (bool) $data["percentage"];
+            $this->start_range = (int) $data["start_range"];
+            $this->end_range = (int) $data["end_range"];
+            $this->step_range = (int) $data["step_range"];
+            $this->alt_result_display_mode = isset($data["alt_result_display_mode"]) ? (int) $data["alt_result_display_mode"] : null;
         }
     }
 
@@ -66,7 +66,7 @@ class LiveVotingNumberRangeQuestion extends LiveVotingQuestion
         $database = new LiveVotingDatabase();
 
         $database->update("rep_robj_xlvo_voting_n", array(
-            "percentage" => (int)$this->percentage,
+            "percentage" => (int) $this->percentage,
             "start_range" => $this->start_range,
             "end_range" => $this->end_range,
             "step_range" => $this->step_range,

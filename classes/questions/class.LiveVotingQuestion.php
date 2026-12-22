@@ -60,15 +60,15 @@ abstract class LiveVotingQuestion
     public function __construct(?array $data = null)
     {
         if ($data !== null) {
-            $this->id = (int)$data["id"];
-            $this->obj_id = (int)$data["obj_id"];
-            $this->title = (string)$data["title"];
-            $this->question = (string)$data["question"];
-            $this->position = (int)$data["position"];
-            $this->voting_status = (int)$data["voting_status"];
+            $this->id = (int) $data["id"];
+            $this->obj_id = (int) $data["obj_id"];
+            $this->title = (string) $data["title"];
+            $this->question = (string) $data["question"];
+            $this->position = (int) $data["position"];
+            $this->voting_status = (int) $data["voting_status"];
             $this->options = $data["options"];
-            $this->score = (int)$data["score"];
-            $this->countdown = (int)$data["countdown"];
+            $this->score = (int) $data["score"];
+            $this->countdown = (int) $data["countdown"];
 
             if (!empty($this->options)) {
                 $this->setFirstOption($this->options[0]);
@@ -102,7 +102,7 @@ abstract class LiveVotingQuestion
 
         if ($result) {
             foreach ($result as $row) {
-                $row["options"] = LiveVotingQuestionOption::loadAllOptionsByVotingId((int)$row["id"]);
+                $row["options"] = LiveVotingQuestionOption::loadAllOptionsByVotingId((int) $row["id"]);
 
                 switch ($row["voting_type"]) {
                     case self::QUESTION_TYPES_IDS["Choices"]:
@@ -404,7 +404,7 @@ abstract class LiveVotingQuestion
         ), ["id"], "ORDER BY position ASC LIMIT 1");
 
         if (isset($result[0])) {
-            return (int)$result[0]["id"] == $this->id;
+            return (int) $result[0]["id"] == $this->id;
         }
 
         return false;
@@ -422,7 +422,7 @@ abstract class LiveVotingQuestion
         ), ["id"], "ORDER BY position DESC LIMIT 1");
 
         if (isset($result[0])) {
-            return (int)$result[0]["id"] == $this->id;
+            return (int) $result[0]["id"] == $this->id;
         }
 
         return false;

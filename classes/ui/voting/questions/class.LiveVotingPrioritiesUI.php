@@ -180,7 +180,7 @@ class LiveVotingPrioritiesUI
 
                 $question->setTitle($question_data["title"] ?? null);
                 $question->setQuestion(ilRTE::_replaceMediaObjectImageSrc($question_data["question"]));
-                $question->setColumns((int)($question_data["columns"] ?? 0));
+                $question->setColumns((int) ($question_data["columns"] ?? 0));
 
                 $old_options = $question->getOptions();
 
@@ -233,7 +233,7 @@ class LiveVotingPrioritiesUI
                 }
 
                 $question->setOptions($old_options);
-                $id = ilObject::_lookupObjId((int)$_GET['ref_id']);
+                $id = ilObject::_lookupObjId((int) $_GET['ref_id']);
                 $question->setObjId($id);
                 $this->question = $question;
 

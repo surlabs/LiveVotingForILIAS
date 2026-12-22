@@ -185,11 +185,11 @@ class LiveVotingFreeInputUI
             $question->setQuestion(ilRTE::_replaceMediaObjectImageSrc($question_data["question"]));
             if (!$this->word_cloud) {
                 $answers_data = $result["config_answers"];
-                $question->setMultiFreeInput($answers_data["multi_input"] ? (bool)$answers_data["multi_input"] : false);
-                $question->setAnswerField($answers_data["answer_field"] ? (int)$answers_data["answer_field"] : 1);
+                $question->setMultiFreeInput($answers_data["multi_input"] ? (bool) $answers_data["multi_input"] : false);
+                $question->setAnswerField($answers_data["answer_field"] ? (int) $answers_data["answer_field"] : 1);
             }
 
-            $id = ilObject::_lookupObjId((int)$_GET['ref_id']);
+            $id = ilObject::_lookupObjId((int) $_GET['ref_id']);
             $question->setObjId($id);
 
             if (empty($question->getOptions())) {

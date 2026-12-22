@@ -102,7 +102,7 @@ class LiveVotingSettingsUI
                 ->withValue($this->object->getLiveVoting()->isOnline())
                 ->withAdditionalTransformation($DIC->refinery()->custom()->transformation(
                     function ($v) {
-                        $this->object->getLiveVoting()->setOnline((bool)$v);
+                        $this->object->getLiveVoting()->setOnline((bool) $v);
                     }
                 ));
             $formFields['online'] = $onlineCheckbox;
@@ -111,7 +111,7 @@ class LiveVotingSettingsUI
                 ->withValue($this->object->getLiveVoting()->isAnonymous())
                 ->withAdditionalTransformation($DIC->refinery()->custom()->transformation(
                     function ($v) {
-                        $this->object->getLiveVoting()->setAnonymous((bool)$v);
+                        $this->object->getLiveVoting()->setAnonymous((bool) $v);
                     }
                 ));
             $formFields['vote_login_check'] = $voteLoginCheck;
@@ -120,7 +120,7 @@ class LiveVotingSettingsUI
                 ->withValue($this->object->getLiveVoting()->isShowAttendees())
                 ->withAdditionalTransformation($DIC->refinery()->custom()->transformation(
                     function ($v) {
-                        $this->object->getLiveVoting()->setShowAttendees((bool)$v);
+                        $this->object->getLiveVoting()->setShowAttendees((bool) $v);
                     }
                 ));
             $formFields['show_attendees'] = $showAttendeesCheck;
@@ -130,7 +130,7 @@ class LiveVotingSettingsUI
                     ->withValue($this->object->getLiveVoting()->isNicknames())
                     ->withAdditionalTransformation($DIC->refinery()->custom()->transformation(
                         function ($v) {
-                            $this->object->getLiveVoting()->setNicknames((bool)$v);
+                            $this->object->getLiveVoting()->setNicknames((bool) $v);
                         }
                     ));
             }
@@ -149,7 +149,7 @@ class LiveVotingSettingsUI
                     ->withValue($this->object->getLiveVoting()->getFrozenBehaviour())
                     ->withAdditionalTransformation($DIC->refinery()->custom()->transformation(
                         function ($v) {
-                            $this->object->getLiveVoting()->setFrozenBehaviour((int)$v);
+                            $this->object->getLiveVoting()->setFrozenBehaviour((int) $v);
                         }
                     ));
 
@@ -163,7 +163,7 @@ class LiveVotingSettingsUI
                 ->withValue($this->object->getLiveVoting()->getResultsBehaviour())
                 ->withAdditionalTransformation($DIC->refinery()->custom()->transformation(
                     function ($v) {
-                        $this->object->getLiveVoting()->setResultsBehaviour((int)$v);
+                        $this->object->getLiveVoting()->setResultsBehaviour((int) $v);
                     }
                 ));
 

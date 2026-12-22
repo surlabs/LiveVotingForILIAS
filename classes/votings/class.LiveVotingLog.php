@@ -168,7 +168,7 @@ class LiveVotingLog
      */
     public function logError($a_code, string $a_msg): void
     {
-        $a_code = (int)$a_code;
+        $a_code = (int) $a_code;
         switch ($a_code) {
             case 3:
                 return; // don't log messages

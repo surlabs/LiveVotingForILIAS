@@ -190,7 +190,7 @@ class LiveVotingInputNumberRangeUI extends LiveVotingInputResultsGUI
         $modes = [];
 
         foreach ($votes as $vote) {
-            $value = (int)$vote->getFreeInput();
+            $value = (int) $vote->getFreeInput();
 
             $values[] = $value;
 
@@ -230,19 +230,19 @@ class LiveVotingInputNumberRangeUI extends LiveVotingInputResultsGUI
 
         $info = new LiveVotingBarCollectionUI();
         $value = $vote_count > 0 ? round($vote_sum / $vote_count, 2) : 0;
-        $mean = new LiveVotingBarInfoGUI(ilLiveVotingPlugin::getInstance()->txt("qtype_6_mean"), (string)$value);
+        $mean = new LiveVotingBarInfoGUI(ilLiveVotingPlugin::getInstance()->txt("qtype_6_mean"), (string) $value);
         $mean->setBig(true);
         $mean->setDark(true);
         $mean->setCenter(true);
         $info->addBar($mean);
 
-        $median = new LiveVotingBarInfoGUI(ilLiveVotingPlugin::getInstance()->txt("qtype_6_median"), (string)$calculateMedian($values));
+        $median = new LiveVotingBarInfoGUI(ilLiveVotingPlugin::getInstance()->txt("qtype_6_median"), (string) $calculateMedian($values));
         $median->setBig(true);
         $median->setCenter(true);
         $median->setDark(true);
         $info->addBar($median);
 
-        $mode = new LiveVotingBarInfoGUI(ilLiveVotingPlugin::getInstance()->txt("qtype_6_mode"), (string)$mode);
+        $mode = new LiveVotingBarInfoGUI(ilLiveVotingPlugin::getInstance()->txt("qtype_6_mode"), (string) $mode);
         $mode->setBig(true);
         $mode->setDark(true);
         $mode->setCenter(true);
@@ -303,7 +303,7 @@ class LiveVotingInputNumberRangeUI extends LiveVotingInputResultsGUI
      */
     private function getAllVoteValues(): array
     {
-        $percentage = ((int)$this->player->getActiveVotingObject()->isPercentage() === 1) ? ' %' : '';
+        $percentage = ((int) $this->player->getActiveVotingObject()->isPercentage() === 1) ? ' %' : '';
 
         //generate array which is equal in its length to the range from start to end
         $start = $this->player->getActiveVotingObject()->getStartRange();
@@ -318,7 +318,7 @@ class LiveVotingInputNumberRangeUI extends LiveVotingInputResultsGUI
          * @var LiveVotingVote $vote
          */
         foreach ($votes as $vote) {
-            $value = (int)$vote->getFreeInput();
+            $value = (int) $vote->getFreeInput();
             $values[$value]++;
         }
 
@@ -328,7 +328,7 @@ class LiveVotingInputNumberRangeUI extends LiveVotingInputResultsGUI
 
         for ($i = 0; $i < $count; $i += $sliceWidth) {
             //create a slice
-            $slice = array_slice($values, (int)$i, (int)$sliceWidth + (($i + $sliceWidth >= $count) ? 1 : 0), true);
+            $slice = array_slice($values, (int) $i, (int) $sliceWidth + (($i + $sliceWidth >= $count) ? 1 : 0), true);
 
             //sum slice values
             $sum = array_sum($slice);

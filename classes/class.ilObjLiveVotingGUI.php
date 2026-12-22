@@ -542,7 +542,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
         if (ilObjLiveVotingAccess::hasWriteAccess()) {
             $this->tabs->activateTab("tab_manage");
 
-            $question = $this->object->getLiveVoting()->getQuestionById((int)$_GET['question_id']);
+            $question = $this->object->getLiveVoting()->getQuestionById((int) $_GET['question_id']);
             switch ($question->getQuestionType()) {
                 case "Choices":
                     $liveVotingChoicesUI = new LiveVotingChoicesUI($question->getId());
@@ -729,7 +729,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
         if (ilObjLiveVotingAccess::hasWriteAccess()) {
             $this->tabs->activateTab("tab_manage");
 
-            $question = $this->object->getLiveVoting()->getQuestionById((int)$_GET['question_id']);
+            $question = $this->object->getLiveVoting()->getQuestionById((int) $_GET['question_id']);
             switch ($question->getQuestionType()) {
                 case "Choices":
                     $liveVotingChoicesUI = new LiveVotingChoicesCMUI($question->getId());
@@ -843,13 +843,13 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
         } else {
             $this->tabs->activateTab("tab_manage");
 
-            $question = $this->object->getLiveVoting()->getQuestionById((int)$_GET['question_id']);
+            $question = $this->object->getLiveVoting()->getQuestionById((int) $_GET['question_id']);
 
             if ($question->getObjId() == $this->getObjId()) {
                 $DIC->ui()->renderer()->render($DIC->ui()->factory()->messageBox()->confirmation($this->txt('voting_confirm_reset')));
 
                 $confirm = new ilConfirmationGUI();
-                $confirm->addItem("question_id", (string)$question->getId(), $question->getTitle());
+                $confirm->addItem("question_id", (string) $question->getId(), $question->getTitle());
                 $confirm->setHeaderText($this->txt('voting_confirm_reset'));
                 $confirm->setFormAction($DIC->ctrl()->getFormAction($this));
                 $confirm->setCancel($this->txt('voting_cancel'), "manage");
@@ -875,7 +875,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
             $DIC->ui()->renderer()->render($DIC->ui()->factory()->messageBox()->failure(ilLiveVotingPlugin::getInstance()->txt('permission_denied_write')));
             $DIC->ctrl()->redirect($this, "index");
         } else {
-            $question = $this->object->getLiveVoting()->getQuestionById((int)$_POST['question_id']);
+            $question = $this->object->getLiveVoting()->getQuestionById((int) $_POST['question_id']);
 
             if ($question->getObjId() == $this->getObjId()) {
                 $question->reset();
@@ -898,7 +898,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
     {
         global $DIC;
 
-        $question = $this->object->getLiveVoting()->getQuestionById((int)$_GET['question_id']);
+        $question = $this->object->getLiveVoting()->getQuestionById((int) $_GET['question_id']);
 
         $question->fullClone(true, true);
 
@@ -918,7 +918,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
             return;
         }
 
-        $question = $this->object->getLiveVoting()->getQuestionById((int)$_GET['question_id']);
+        $question = $this->object->getLiveVoting()->getQuestionById((int) $_GET['question_id']);
 
         if ($question == null || $question->getObjId() != $this->getObjId()) {
             $DIC->ui()->mainTemplate()->setOnScreenMessage("failure", $this->txt('voting_msg_duplicated_failed'), true);
@@ -987,8 +987,8 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
 
         $liveVotingRefs = [];
         while ($row = $db->fetchAssoc($result)) {
-            $refId = (int)$row['ref_id'];
-            $objId = (int)$row['obj_id'];
+            $refId = (int) $row['ref_id'];
+            $objId = (int) $row['obj_id'];
 
             if (ilObjLiveVotingAccess::hasWriteAccess($refId)
                 && $this->isQuestionSupportedForTarget($question, $objId)
@@ -1023,7 +1023,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
         foreach ($liveVotingRefs as $lvRefId) {
             $pathFull = $tree->getPathFull($lvRefId);
             foreach ($pathFull as $pathNode) {
-                $relevantNodeRefs[] = (int)$pathNode['ref_id'];
+                $relevantNodeRefs[] = (int) $pathNode['ref_id'];
             }
         }
 
@@ -1050,13 +1050,13 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
 
         $nodes = [];
         while ($row = $db->fetchAssoc($result)) {
-            $refId = (int)$row['ref_id'];
+            $refId = (int) $row['ref_id'];
             $nodes[$refId] = [
                 'ref_id' => $refId,
-                'obj_id' => (int)$row['obj_id'],
+                'obj_id' => (int) $row['obj_id'],
                 'title' => $row['title'],
                 'type' => $row['type'],
-                'parent' => (int)$row['parent'],
+                'parent' => (int) $row['parent'],
                 'livevoting' => $row['type'] === ilLiveVotingPlugin::PLUGIN_ID,
                 'children' => []
             ];
@@ -1187,11 +1187,11 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
         } else {
             $this->tabs->activateTab("tab_manage");
 
-            $question = $this->object->getLiveVoting()->getQuestionById((int)$_GET['question_id']);
+            $question = $this->object->getLiveVoting()->getQuestionById((int) $_GET['question_id']);
 
             if ($question->getObjId() == $this->getObjId()) {
                 $confirm = new ilConfirmationGUI();
-                $confirm->addItem("question_id", (string)$question->getId(), $question->getTitle());
+                $confirm->addItem("question_id", (string) $question->getId(), $question->getTitle());
                 $confirm->setHeaderText($this->txt('voting_delete_confirm'));
                 $confirm->setFormAction($DIC->ctrl()->getFormAction($this));
                 $confirm->setCancel($this->txt('voting_cancel'), "manage");
@@ -1217,7 +1217,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
             $DIC->ui()->renderer()->render($DIC->ui()->factory()->messageBox()->failure(ilLiveVotingPlugin::getInstance()->txt('permission_denied_write')));
             $DIC->ctrl()->redirect($this, "index");
         } else {
-            $question = $this->object->getLiveVoting()->getQuestionById((int)$_POST['question_id']);
+            $question = $this->object->getLiveVoting()->getQuestionById((int) $_POST['question_id']);
 
             if ($question->getObjId() == $this->getObjId()) {
                 $question->delete();
@@ -1459,10 +1459,10 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
                 $liveVoting->getPlayer()->previousQuestion();
                 break;
             case 'open':
-                $liveVoting->getPlayer()->open((int)$_POST["xvi"]);
+                $liveVoting->getPlayer()->open((int) $_POST["xvi"]);
                 break;
             case 'countdown':
-                $liveVoting->getPlayer()->startCountDown((int)$_POST['seconds']);
+                $liveVoting->getPlayer()->startCountDown((int) $_POST['seconds']);
                 break;
             case 'input':
                 global $DIC;
@@ -1472,7 +1472,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
             case 'add_vote':
                 $vote = new LiveVotingVote();
                 $user = LiveVotingParticipant::getInstance();
-                $vote->setUserId((int)$user->getIdentifier());
+                $vote->setUserId((int) $user->getIdentifier());
                 $vote->setUserIdType(1);
                 $vote->setVotingId($liveVoting->getPlayer()->getActiveVoting());
                 $options = $liveVoting->getPlayer()->getActiveVotingObject()->getOptions();
@@ -1489,7 +1489,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
 
                 break;
             case 'remove_vote':
-                $vote = new LiveVotingVote((int)$_POST['vote_id']);
+                $vote = new LiveVotingVote((int) $_POST['vote_id']);
                 $vote->delete();
                 break;
             case 'remove_word':
@@ -1543,7 +1543,7 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
 
                 break;
             case 'change_category':
-                $vote = new LiveVotingVote((int)$_POST['vote_id']);
+                $vote = new LiveVotingVote((int) $_POST['vote_id']);
 
                 $database = new LiveVotingDatabase();
 
@@ -1556,8 +1556,8 @@ class ilObjLiveVotingGUI extends ilObjectPluginGUI
 
 
                 foreach ($votes as $vote) {
-                    $vote = new LiveVotingVote((int)$vote['id']);
-                    $vote->setFreeInputCategory((int)$_POST['category_id']);
+                    $vote = new LiveVotingVote((int) $vote['id']);
+                    $vote->setFreeInputCategory((int) $_POST['category_id']);
                     $vote->save();
                 }
                 exit;
