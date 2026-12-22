@@ -462,7 +462,7 @@ class LiveVotingInitialisationUI
 
     private function initLocale(): void
     {
-        if (trim((string)$this->settings->get("locale"))) {
+        if (trim((string) $this->settings->get("locale"))) {
             $larr = explode(",", trim($this->settings->get("locale")));
             $ls = array();
             $first = $larr[0];
@@ -542,7 +542,7 @@ class LiveVotingInitialisationUI
     public static function removeTrailingPathSeparators(string $path): string
     {
         $path = preg_replace("/[\/\\\]+$/", "", $path);
-        return (string)$path;
+        return (string) $path;
     }
 
     /**

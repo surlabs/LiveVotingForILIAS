@@ -364,16 +364,16 @@ class LiveVoting
         $database->insertOnDuplicatedKey("rep_robj_xlvo_config_n", array(
             "obj_id" => $this->id,
             "pin" => $this->pin,
-            "obj_online" => (int)$this->online,
-            "anonymous" => (int)$this->anonymous,
+            "obj_online" => (int) $this->online,
+            "anonymous" => (int) $this->anonymous,
             "frozen_behaviour" => $this->frozen_behaviour,
             "results_behaviour" => $this->results_behaviour,
-            "voting_history" => (int)$this->voting_history,
-            "show_attendees" => (int)$this->show_attendees,
+            "voting_history" => (int) $this->voting_history,
+            "show_attendees" => (int) $this->show_attendees,
             "puk" => $this->puk,
             "mode" => $this->mode->getMode(),
-            "nicknames" => (int)$this->nicknames,
-            "scoreboard" => (int)$this->scoreboard,
+            "nicknames" => (int) $this->nicknames,
+            "scoreboard" => (int) $this->scoreboard,
             "voting_style" => $this->voting_style
         ));
 
@@ -391,16 +391,16 @@ class LiveVoting
 
         if (isset($result[0])) {
             $this->setPin($result[0]["pin"]);
-            $this->setOnline((bool)$result[0]["obj_online"]);
-            $this->setAnonymous((bool)$result[0]["anonymous"]);
-            $this->setFrozenBehaviour((int)$result[0]["frozen_behaviour"]);
-            $this->setResultsBehaviour((int)$result[0]["results_behaviour"]);
-            $this->setVotingHistory((bool)$result[0]["voting_history"]);
-            $this->setShowAttendees((bool)$result[0]["show_attendees"]);
+            $this->setOnline((bool) $result[0]["obj_online"]);
+            $this->setAnonymous((bool) $result[0]["anonymous"]);
+            $this->setFrozenBehaviour((int) $result[0]["frozen_behaviour"]);
+            $this->setResultsBehaviour((int) $result[0]["results_behaviour"]);
+            $this->setVotingHistory((bool) $result[0]["voting_history"]);
+            $this->setShowAttendees((bool) $result[0]["show_attendees"]);
             $this->setPuk($result[0]["puk"]);
             $this->setMode(LiveVotingMode::new((int) $result[0]["mode"]));
-            $this->setNicknames((bool)$result[0]["nicknames"]);
-            $this->setScoreboard((bool)$result[0]["scoreboard"]);
+            $this->setNicknames((bool) $result[0]["nicknames"]);
+            $this->setScoreboard((bool) $result[0]["scoreboard"]);
             $this->setVotingStyle($result[0]['voting_style'] ?? 'classic');
         } else {
             $this->loadDefaultValues();
@@ -498,15 +498,15 @@ class LiveVoting
     /**
      * Generate a random code
      *
-     * @param int $lenght
+     * @param int $length
      * @return string
      */
-    private static function generateCode(int $lenght, bool $start_with_letter = false): string
+    private static function generateCode(int $length, bool $start_with_letter = false): string
     {
         $characters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         $pin = "";
 
-        for ($i = 0; $i < ($start_with_letter ? $lenght - 1 : $lenght); $i++) {
+        for ($i = 0; $i < ($start_with_letter ? $length - 1 : $length); $i++) {
             $pin .= $characters[rand(0, strlen($characters) - 1)];
         }
 
@@ -527,7 +527,7 @@ class LiveVoting
         $result = $database->select("rep_robj_xlvo_config_n", array("pin" => $pin), array("obj_id"));
 
         if (isset($result[0])) {
-            $liveVoting = new LiveVoting((int)$result[0]["obj_id"]);
+            $liveVoting = new LiveVoting((int) $result[0]["obj_id"]);
 
             if (!$liveVoting->isOnline()) {
                 if ($safe_mode) {
@@ -556,7 +556,7 @@ class LiveVoting
         $result = $database->select("rep_robj_xlvo_config_n", array("pin" => $pin), array("obj_id"));
 
         if (isset($result[0])) {
-            return new LiveVoting((int)$result[0]["obj_id"]);
+            return new LiveVoting((int) $result[0]["obj_id"]);
         }
 
         return null;

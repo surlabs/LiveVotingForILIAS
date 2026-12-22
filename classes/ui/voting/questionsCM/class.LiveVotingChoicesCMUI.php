@@ -213,7 +213,7 @@ class LiveVotingChoicesCMUI
         LiveVotingJs::getInstance()->initLatexButton();
         LiveVotingJs::getInstance()->initImagePicker();
         $r->setRequired(true);
-        $r->setRTESupport(ilObject::_lookupObjId((int)$_GET['ref_id']), "dcl", ilLiveVotingPlugin::PLUGIN_ID);
+        $r->setRTESupport(ilObject::_lookupObjId((int) $_GET['ref_id']), "dcl", ilLiveVotingPlugin::PLUGIN_ID);
         $r->setUseRte(true);
         $r->setRteTags(array(
             'p',
@@ -280,9 +280,9 @@ class LiveVotingChoicesCMUI
 
                 $question->setTitle($question_data["title"] ?? null);
                 $question->setQuestion(ilRTE::_replaceMediaObjectImageSrc($question_data["question"]));
-                $question->setColumns((int)($question_data["columns"] ?? 0));
-                $question->setScore((int)($scoring_data["points"] ?? 0));
-                $question->setCountdown((int)($scoring_data["countdown"] ?? 30));
+                $question->setColumns((int) ($question_data["columns"] ?? 0));
+                $question->setScore((int) ($scoring_data["points"] ?? 0));
+                $question->setCountdown((int) ($scoring_data["countdown"] ?? 30));
 
                 $old_options = $question->getOptions();
 
@@ -349,7 +349,7 @@ class LiveVotingChoicesCMUI
 
                 $question->setMultiSelection($n_correct > 1);
                 $question->setOptions($old_options);
-                $id = ilObject::_lookupObjId((int)$_GET['ref_id']);
+                $id = ilObject::_lookupObjId((int) $_GET['ref_id']);
                 $question->setObjId($id);
                 $this->question = $question;
 

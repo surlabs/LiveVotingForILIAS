@@ -128,7 +128,7 @@ class LiveVotingSingleVoteResultsUI extends LiveVotingInputResultsGUI
     protected function isShowAbsolute(): bool
     {
         $states = $this->getButtonsStates();
-        return ($this->player->isShowResults() && (bool)(array_key_exists('toggle_percentage', $states) && $states['toggle_percentage']));
+        return ($this->player->isShowResults() && (bool) (array_key_exists('toggle_percentage', $states) && $states['toggle_percentage']));
     }
 
 

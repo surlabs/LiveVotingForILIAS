@@ -58,7 +58,7 @@ class LiveVotingResultsUI
     private function buildRound(): void
     {
         if (isset($_GET['round_id'])) {
-            $this->round = new LiveVotingRound((int)$_GET['round_id']);
+            $this->round = new LiveVotingRound((int) $_GET['round_id']);
         } else {
             $this->round = LiveVotingRound::getLatestRound($this->liveVoting->getId());
         }

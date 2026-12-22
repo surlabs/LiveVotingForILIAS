@@ -51,7 +51,7 @@ class ilObjLiveVotingAccess extends ilObjectPluginAccess
     protected static function hasAccess(string $permission, $ref_id = null, $user_id = null): bool
     {
         global $DIC;
-        $ref_id = (int)$ref_id ?: (int)$_GET['ref_id'];
+        $ref_id = (int) $ref_id ?: (int) $_GET['ref_id'];
         $user_id = $user_id ?: $DIC->user()->getId();
 
         return $DIC->access()->checkAccessOfUser($user_id, $permission, '', $ref_id);

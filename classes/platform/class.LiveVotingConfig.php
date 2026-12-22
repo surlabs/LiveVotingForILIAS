@@ -60,7 +60,7 @@ class LiveVotingConfig
     public static function set(string $key, mixed $value): void
     {
         if (is_bool($value)) {
-            $value = (int)$value;
+            $value = (int) $value;
         }
 
         if (!isset(self::$config[$key]) || self::$config[$key] !== $value) {

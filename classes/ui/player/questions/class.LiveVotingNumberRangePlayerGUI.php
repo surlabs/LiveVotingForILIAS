@@ -90,7 +90,7 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
                 $this->player->unvoteAll();
 
                 $this->player->input([
-                    'input' => (string)$filteredInput,
+                    'input' => (string) $filteredInput,
                     'vote_id' => "0",
                 ]);
             }
@@ -127,7 +127,7 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
         $live_voting = new LiveVoting($this->player->getObjId(), false);
         $is_new_ui = $live_voting->usesNewUI();
         $template->setVariable('ACTION', $DIC->ctrl()->getFormAction($this));
-        $template->setVariable('SHOW_PERCENTAGE', (int)$this->getPlayer()->getActiveVotingObject()->isPercentage());
+        $template->setVariable('SHOW_PERCENTAGE', (int) $this->getPlayer()->getActiveVotingObject()->isPercentage());
 
         /**
          * @var LiveVotingVote[] $userVotes
@@ -140,7 +140,7 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
         $template->setVariable('SLIDER_STEP', $this->getStep());
         if (!empty($userVotes) && $userVotes[0] instanceof LiveVotingVote) {
             $user_has_voted = true;
-            $value = (int)$userVotes[0]->getFreeInput();
+            $value = (int) $userVotes[0]->getFreeInput();
         } else {
             $user_has_voted = false;
             $value = $this->getDefaultValue();
@@ -218,7 +218,7 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
      */
     private function getStart(): int
     {
-        return (int)$this->getPlayer()->getActiveVotingObject()->getStartRange();
+        return (int) $this->getPlayer()->getActiveVotingObject()->getStartRange();
     }
 
 
@@ -228,7 +228,7 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
      */
     private function getEnd(): int
     {
-        return (int)$this->getPlayer()->getActiveVotingObject()->getEndRange();
+        return (int) $this->getPlayer()->getActiveVotingObject()->getEndRange();
     }
 
 
@@ -238,7 +238,7 @@ class LiveVotingNumberRangePlayerGUI extends LiveVotingQuestionTypesUI
      */
     public function getStep(): int
     {
-        return (int)$this->getPlayer()->getActiveVotingObject()->getStepRange();
+        return (int) $this->getPlayer()->getActiveVotingObject()->getStepRange();
     }
 
 

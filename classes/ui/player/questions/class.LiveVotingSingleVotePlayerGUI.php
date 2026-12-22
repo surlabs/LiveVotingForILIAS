@@ -80,7 +80,7 @@ class LiveVotingSingleVotePlayerGUI extends LiveVotingQuestionTypesUI
             return;
         }
 
-        $option_id = (int)$_GET['option_id'];
+        $option_id = (int) $_GET['option_id'];
 
         $vote_id = null;
 
@@ -103,7 +103,7 @@ class LiveVotingSingleVotePlayerGUI extends LiveVotingQuestionTypesUI
 
         $this->player->createHistoryObject();
 
-        if (isset($_GET['isRequest']) && (bool)$_GET['isRequest']) {
+        if (isset($_GET['isRequest']) && (bool) $_GET['isRequest']) {
             header('Content-type: application/json');
             echo json_encode(["ok" => true]);
             exit();

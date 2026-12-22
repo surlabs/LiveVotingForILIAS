@@ -206,7 +206,7 @@ class LiveVotingResultsTableGUI implements DataRetrieval
         $questions = array();
 
         if (isset($filter_data['voting_title']) && $filter_data['voting_title'] != "") {
-            $a_questions[] = LiveVotingQuestion::loadQuestionById((int)$filter_data['voting_title']);
+            $a_questions[] = LiveVotingQuestion::loadQuestionById((int) $filter_data['voting_title']);
         } else {
             $a_questions = LiveVotingQuestion::loadAllQuestionsByObjectId($this->obj_id);
         }

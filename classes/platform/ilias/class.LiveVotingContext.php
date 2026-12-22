@@ -71,7 +71,7 @@ class LiveVotingContext extends ilContext
     public static function setContext($context)
     {
         if ($context === 2 || $context === 1) {
-            $result = setcookie('xlvo_context', (string)$context, 0, '/');
+            $result = setcookie('xlvo_context', (string) $context, 0, '/');
         } else {
             throw new Exception('Invalid context received');
         }

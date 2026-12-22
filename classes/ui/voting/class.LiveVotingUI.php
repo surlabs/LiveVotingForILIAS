@@ -208,7 +208,7 @@ class LiveVotingUI
         $settings = array(
             'status_running' => 1,
             'identifier' => 'xvi',
-            'use_mathjax' => (bool)$mathJaxSetting->get("enable"),
+            'use_mathjax' => (bool) $mathJaxSetting->get("enable"),
             'debug' => false,
             "isChallenge" => $this->liveVoting->getMode()->getMode() == LiveVotingMode::CHALLENGE_MODE
         );

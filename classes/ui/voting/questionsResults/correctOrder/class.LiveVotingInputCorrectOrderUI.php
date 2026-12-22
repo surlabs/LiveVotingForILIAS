@@ -50,7 +50,7 @@ class LiveVotingInputCorrectOrderUI extends LiveVotingSingleVoteResultsUI
 
         foreach (json_decode($correct_order_json) as $value) {
             foreach ($options as $option) {
-                if ($option->getId() == (int)$value) {
+                if ($option->getId() == (int) $value) {
                     $correct_order[] = $option;
                     break;
                 }
@@ -131,7 +131,7 @@ class LiveVotingInputCorrectOrderUI extends LiveVotingSingleVoteResultsUI
     {
         $states = $this->getButtonsStates();
 
-        return ($this->player->isShowResults() && (bool)(array_key_exists('toggle_percentage', $states) && $states['toggle_percentage']));
+        return ($this->player->isShowResults() && (bool) (array_key_exists('toggle_percentage', $states) && $states['toggle_percentage']));
     }
 
 }

@@ -312,7 +312,7 @@ class LiveVotingFreeTextPlayerGUI extends LiveVotingQuestionTypesUI
                 $saved->setValue(ilLiveVotingPlugin::getInstance()->txt('qtype_2_your_input'));
                 $form->addItem($saved);
             }
-            $hi2->setValue((string)$vote->getId());
+            $hi2->setValue((string) $vote->getId());
             //$form->addCommandButton(self::CMD_CLEAR, $this->txt(self::CMD_CLEAR));
         }
 

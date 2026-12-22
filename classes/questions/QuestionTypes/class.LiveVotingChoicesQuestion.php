@@ -38,8 +38,8 @@ class LiveVotingChoicesQuestion extends LiveVotingQuestion
         parent::__construct($data);
 
         if ($data !== null) {
-            $this->multi_selection = (bool)$data["multi_selection"];
-            $this->columns = (int)$data["columns"];
+            $this->multi_selection = (bool) $data["multi_selection"];
+            $this->columns = (int) $data["columns"];
         }
     }
 
@@ -64,7 +64,7 @@ class LiveVotingChoicesQuestion extends LiveVotingQuestion
         $database = new LiveVotingDatabase();
 
         $database->update("rep_robj_xlvo_voting_n", array(
-            "multi_selection" => (int)$this->multi_selection,
+            "multi_selection" => (int) $this->multi_selection,
             "columns" => $this->columns,
         ), array(
             "id" => $id
