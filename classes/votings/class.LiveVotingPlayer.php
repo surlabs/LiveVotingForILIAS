@@ -232,13 +232,13 @@ class LiveVotingPlayer
             $database->update("rep_robj_xlvo_player_n", array(
                 "active_voting" => $this->active_voting,
                 "status" => $this->status,
-                "frozen" => (int)$this->frozen,
+                "frozen" => (int) $this->frozen,
                 "timestamp_refresh" => $this->timestamp_refresh,
-                "show_results" => (int)$this->show_results,
+                "show_results" => (int) $this->show_results,
                 "button_states" => json_encode($this->button_states),
                 "countdown" => $this->countdown,
                 "countdown_start" => $this->countdown_start,
-                "force_reload" => (int)$this->force_reload,
+                "force_reload" => (int) $this->force_reload,
                 "round_id" => $this->round_id
             ), array(
                 "id" => $this->id
@@ -251,13 +251,13 @@ class LiveVotingPlayer
                 "obj_id" => $this->obj_id,
                 "active_voting" => $this->active_voting,
                 "status" => $this->status,
-                "frozen" => (int)$this->frozen,
+                "frozen" => (int) $this->frozen,
                 "timestamp_refresh" => $this->timestamp_refresh,
-                "show_results" => (int)$this->show_results,
+                "show_results" => (int) $this->show_results,
                 "button_states" => json_encode($this->button_states),
                 "countdown" => $this->countdown,
                 "countdown_start" => $this->countdown_start,
-                "force_reload" => (int)$this->force_reload,
+                "force_reload" => (int) $this->force_reload,
                 "round_id" => $this->round_id
             ));
         } else {
@@ -277,18 +277,18 @@ class LiveVotingPlayer
         $result = $database->select("rep_robj_xlvo_player_n", ["id" => $this->getId()]);
 
         if (isset($result[0])) {
-            $this->setId((int)$result[0]["id"]);
-            $this->setObjId((int)$result[0]["obj_id"]);
-            $this->setActiveVoting((int)$result[0]["active_voting"]);
-            $this->setStatus((int)$result[0]["status"]);
-            $this->setFrozen((bool)$result[0]["frozen"]);
-            $this->setTimestampRefresh((int)$result[0]["timestamp_refresh"]);
-            $this->setShowResults((bool)$result[0]["show_results"]);
+            $this->setId((int) $result[0]["id"]);
+            $this->setObjId((int) $result[0]["obj_id"]);
+            $this->setActiveVoting((int) $result[0]["active_voting"]);
+            $this->setStatus((int) $result[0]["status"]);
+            $this->setFrozen((bool) $result[0]["frozen"]);
+            $this->setTimestampRefresh((int) $result[0]["timestamp_refresh"]);
+            $this->setShowResults((bool) $result[0]["show_results"]);
             $this->setButtonStates(json_decode($result[0]["button_states"] ?? "{}", true));
-            $this->setCountdown((int)$result[0]["countdown"]);
-            $this->setCountdownStart((int)$result[0]["countdown_start"]);
-            $this->setForceReload((bool)$result[0]["force_reload"]);
-            $this->setRoundId((int)$result[0]["round_id"]);
+            $this->setCountdown((int) $result[0]["countdown"]);
+            $this->setCountdownStart((int) $result[0]["countdown_start"]);
+            $this->setForceReload((bool) $result[0]["force_reload"]);
+            $this->setRoundId((int) $result[0]["round_id"]);
         }
     }
 
@@ -554,7 +554,7 @@ class LiveVotingPlayer
             "show_results" => $this->isShowResults(),
             "frozen" => $this->isFrozen(),
             "votes" => count($votes),
-            "last_update" => (int)$last_update,
+            "last_update" => (int) $last_update,
             "attendees" => vsprintf(ilLiveVotingPlugin::getInstance()->txt("start_online"), [LiveVotingVoter::countVoters($this->getId())]),
             "qtype" => $this->getActiveVotingObject()->getQuestionType(),
             "countdown" => $this->remainingCountDown(),
@@ -598,7 +598,7 @@ class LiveVotingPlayer
         $player = new LiveVotingPlayer();
 
         if (isset($result[0])) {
-            $player->setId((int)$result[0]["id"]);
+            $player->setId((int) $result[0]["id"]);
             $player->loadFromDB();
         } else {
             $player->setObjId($getId);
@@ -774,11 +774,11 @@ class LiveVotingPlayer
         $liveVotingConfig = new LiveVoting($this->obj_id, false);
 
         foreach ($array as $item) {
-            $vote = new LiveVotingVote((int)$item['vote_id']);
+            $vote = new LiveVotingVote((int) $item['vote_id']);
             $user = LiveVotingParticipant::getInstance();
 
             if ($user->isILIASUser()) {
-                $vote->setUserId((int)$user->getIdentifier());
+                $vote->setUserId((int) $user->getIdentifier());
                 $vote->setUserIdType(1);
             } else {
                 $vote->setUserIdentifier($user->getIdentifier());
@@ -843,7 +843,7 @@ class LiveVotingPlayer
         $result = $database->select("xlvo_points", ["identifier" => $identifier, "obj_id" => $obj_id, "voting_id" => $voting_id, "round_id" => $round_id], ["points"]);
 
         if (isset($result[0])) {
-            return (int)$result[0]["points"];
+            return (int) $result[0]["points"];
         } else {
             return 0;
         }

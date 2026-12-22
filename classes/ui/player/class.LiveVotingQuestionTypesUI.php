@@ -60,9 +60,9 @@ abstract class LiveVotingQuestionTypesUI
                             // the selected or clicked command button will
                             // always be sent as first array entry. This
                             // should definitely be done differently.
-                            $cmd = (string)array_key_first($cmd);
+                            $cmd = (string) array_key_first($cmd);
                         } else {
-                            $cmd = (string)$cmd;
+                            $cmd = (string) $cmd;
                         }
                     }
                 }

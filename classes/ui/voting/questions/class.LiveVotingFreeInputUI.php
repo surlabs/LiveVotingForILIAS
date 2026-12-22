@@ -170,10 +170,10 @@ class LiveVotingFreeInputUI
 
             $question->setTitle($question_data["title"] ?? null);
             $question->setQuestion($_POST["form/input_0/input_2"] ? ilRTE::_replaceMediaObjectImageSrc($_POST["form/input_0/input_2"]) : null);
-            $question->setMultiFreeInput($answers_data["multi_input"] ? (bool)$answers_data["multi_input"] : false);
-            $question->setAnswerField($answers_data["answer_field"] ? (int)$answers_data["answer_field"] : 1);
+            $question->setMultiFreeInput($answers_data["multi_input"] ? (bool) $answers_data["multi_input"] : false);
+            $question->setAnswerField($answers_data["answer_field"] ? (int) $answers_data["answer_field"] : 1);
 
-            $id = ilObject::_lookupObjId((int)$_GET['ref_id']);
+            $id = ilObject::_lookupObjId((int) $_GET['ref_id']);
             $question->setObjId($id);
 
             if (empty($question->getOptions())) {

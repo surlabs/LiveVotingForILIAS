@@ -96,28 +96,28 @@ final class ParamManager
     private function loadAndPersistAllParams()
     {
         $pin = trim((string) filter_input(INPUT_GET, 'xlvo_pin') ?? "", "/");
-        if (!empty($pin)) {
+        if (!empty($pin) && preg_match('/^[A-Za-z0-9]{1,32}$/', $pin)) {
             $this->setPin($pin);
         }
 
         $ref_id = trim((string) filter_input(INPUT_GET, 'ref_id') ?? "", "/");
         if (!empty($ref_id)) {
-            $this->setRefId((int)$ref_id);
+            $this->setRefId((int) $ref_id);
         }
 
         $puk = trim((string) filter_input(INPUT_GET, 'xlvo_puk') ?? "", "/");
-        if (!empty($puk)) {
+        if (!empty($puk) && preg_match('/^[A-Za-z0-9]{1,32}$/', $puk)) {
             $this->setPuk($puk);
         }
 
         $voting = trim((string) filter_input(INPUT_GET, 'xlvo_voting') ?? "", "/");
         if (!empty($voting)) {
-            $this->setVoting((int)$voting);
+            $this->setVoting((int) $voting);
         }
 
         $ppt = trim((string) filter_input(INPUT_GET, 'xlvo_ppt') ?? "", "/");
         if (!empty($ppt)) {
-            $this->setPpt((bool)$ppt);
+            $this->setPpt((bool) $ppt);
         }
     }
 
@@ -131,7 +131,7 @@ final class ParamManager
         $ref_id = trim((string) filter_input(INPUT_GET, 'ref_id'), "/");
 
         if (!empty($ref_id)) {
-            $this->ref_id = (int)$ref_id;
+            $this->ref_id = (int) $ref_id;
         }
 
         if (empty($this->ref_id)) {

@@ -42,13 +42,13 @@ class LiveVotingQuestionOption
     public function __construct(?array $data = null)
     {
         if ($data !== null) {
-            $this->id = isset($data["id"]) ? (int)$data["id"] : 0;
-            $this->voting_id = isset($data["voting_id"]) ? (int)$data["voting_id"] : 0;
+            $this->id = isset($data["id"]) ? (int) $data["id"] : 0;
+            $this->voting_id = isset($data["voting_id"]) ? (int) $data["voting_id"] : 0;
             $this->text = $data["text"] ?? null;
-            $this->type = (int)$data["type"];
-            $this->status = isset($data["status"]) ? (int)$data["status"] : 1;
-            $this->position = isset($data["position"]) ? (int)$data["position"] : null;
-            $this->correct_position = isset($data["correct_position"]) ? (int)$data["correct_position"] : null;
+            $this->type = (int) $data["type"];
+            $this->status = isset($data["status"]) ? (int) $data["status"] : 1;
+            $this->position = isset($data["position"]) ? (int) $data["position"] : null;
+            $this->correct_position = isset($data["correct_position"]) ? (int) $data["correct_position"] : null;
             $this->is_correct = isset($data["is_correct"]) && $data["is_correct"] == 1;
         }
     }

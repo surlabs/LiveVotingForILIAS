@@ -181,7 +181,7 @@ class LiveVotingCorrectOrderPlayerGUI extends LiveVotingQuestionTypesUI
     {
         $states = $this->getButtonsStates();
 
-        return ((bool)array_key_exists(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER, $states) && $this->getPlayer()->isShowResults());
+        return ((bool) array_key_exists(self::BUTTON_TOTTLE_DISPLAY_CORRECT_ORDER, $states) && $this->getPlayer()->isShowResults());
     }
 
 
@@ -217,7 +217,7 @@ class LiveVotingCorrectOrderPlayerGUI extends LiveVotingQuestionTypesUI
         $correct_order = array();
         $options = $this->getPlayer()->getActiveVotingObject()->getOptions();
         foreach ($options as $xlvoOption) {
-            $correct_order[(int)$xlvoOption->getCorrectPosition()] = $xlvoOption;
+            $correct_order[(int) $xlvoOption->getCorrectPosition()] = $xlvoOption;
         };
         ksort($correct_order);
 

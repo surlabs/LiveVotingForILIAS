@@ -69,7 +69,7 @@ class LiveVotingInputFreeTextCategoriesUI
             $bar_collection = new LiveVotingBarGroupingCollectionUI();
             $bar_collection->setRemovable($this->isRemovable());
 
-            $category = new LiveVotingCategory((int)$category["id"]);
+            $category = new LiveVotingCategory((int) $category["id"]);
 
             $this->categories[$category->getId()] = [
                 "title" => $category->getTitle(),

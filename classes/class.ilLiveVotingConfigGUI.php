@@ -78,7 +78,7 @@ class ilLiveVotingConfigGUI extends ilPluginConfigGUI
     {
         $shortlink_vote = $this->factory->input()->field()->text(
             $this->plugin_object->txt('config_allow_shortlink_link'), $this->plugin_object->txt('config_allow_shortlink_link_info')
-        )->withValue((string)LiveVotingConfig::get("allow_shortlink_link"))->withAdditionalTransformation($this->refinery->custom()->transformation(
+        )->withValue((string) LiveVotingConfig::get("allow_shortlink_link"))->withAdditionalTransformation($this->refinery->custom()->transformation(
             function ($v) {
                 LiveVotingConfig::set('allow_shortlink_link', $v);
 
@@ -90,7 +90,7 @@ class ilLiveVotingConfigGUI extends ilPluginConfigGUI
 
         $base_url_vote = $this->factory->input()->field()->text(
             $this->plugin_object->txt('config_base_url'), $this->plugin_object->txt('config_base_url_info')
-        )->withValue((string)LiveVotingConfig::get("base_url"))->withAdditionalTransformation($this->refinery->custom()->transformation(
+        )->withValue((string) LiveVotingConfig::get("base_url"))->withAdditionalTransformation($this->refinery->custom()->transformation(
             function ($v) {
                 LiveVotingConfig::set('base_url', $v);
 
@@ -121,7 +121,7 @@ class ilLiveVotingConfigGUI extends ilPluginConfigGUI
 
         $request_frequency = $this->factory->input()->field()->numeric(
             $this->plugin_object->txt('config_request_frequency'), $this->plugin_object->txt('config_request_frequency_info')
-        )->withValue(LiveVotingConfig::get("request_frequency") != "" ? (int)LiveVotingConfig::get("request_frequency") : 1)->withAdditionalTransformation($this->refinery->custom()->transformation(
+        )->withValue(LiveVotingConfig::get("request_frequency") != "" ? (int) LiveVotingConfig::get("request_frequency") : 1)->withAdditionalTransformation($this->refinery->custom()->transformation(
             function ($v) {
                 LiveVotingConfig::set('request_frequency', $v);
             }

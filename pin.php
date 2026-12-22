@@ -40,6 +40,9 @@ try {
     $param_manager = ParamManager::getInstance();
 
     $pin = $param_manager->getPin();
+    if ($pin !== '' && !preg_match('/^[A-Za-z0-9]{1,32}$/', $pin)) {
+        $pin = '';
+    }
 
     global $DIC;
 
@@ -70,5 +73,11 @@ try {
         $DIC->ctrl()->redirectByClass(["ilUIPluginRouterGUI", "LiveVotingPlayerGUI"], 'requestPin');
     }
 } catch (Throwable $ex) {
-    echo $ex->getMessage() . "<br /><br /><a href='/'>back</a>";
+    if (isset($DIC) && $DIC->offsetExists('ilLoggerFactory')) {
+        $DIC->logger()->root()->error('LiveVoting pin.php: ' . $ex->getMessage());
+    }
+    http_response_code(400);
+    header('Content-Type: text/html; charset=utf-8');
+    echo htmlspecialchars('An error occurred, please check the PIN and try again.', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+        . "<br /><br /><a href='/'>back</a>";
 }

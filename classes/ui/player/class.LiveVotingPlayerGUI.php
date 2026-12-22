@@ -188,7 +188,7 @@ class LiveVotingPlayerGUI
 
         $delay = LiveVotingConfig::get('request_frequency');
         if (is_numeric($delay)) {
-            $delay = ((float)$delay);
+            $delay = ((float) $delay);
         } else {
             $delay = 1;
         }
@@ -196,7 +196,7 @@ class LiveVotingPlayerGUI
 
         $mathJaxSetting = new ilSetting("MathJax");
         $settings = array(
-            'use_mathjax' => (bool)$mathJaxSetting->get("enable"),
+            'use_mathjax' => (bool) $mathJaxSetting->get("enable"),
             'debug' => false,
             'delay' => $delay,
         );
@@ -253,8 +253,8 @@ class LiveVotingPlayerGUI
         if ($this->getLiveVoting()->getPlayer()->isFrozen()) {
             $this->getVotingTemplate()->setVariable('TITLE', $this->txt('voter_header_frozen'));
             $this->getVotingTemplate()->setVariable('DESCRIPTION', $this->txt('voter_info_frozen'));
-            $this->getVotingTemplate()->setVariable('COUNT', (string)$this->getLiveVoting()->countQuestions());
-            $this->getVotingTemplate()->setVariable('POSITION', (string)$this->getLiveVoting()->getQuestionPosition());
+            $this->getVotingTemplate()->setVariable('COUNT', (string) $this->getLiveVoting()->countQuestions());
+            $this->getVotingTemplate()->setVariable('POSITION', (string) $this->getLiveVoting()->getQuestionPosition());
             $this->getVotingTemplate()->setVariable('PIN', $this->getLiveVoting()->getPin());
             $this->getVotingTemplate()->setVariable('GLYPH', '<span class="glyphicon glyphicon-pause"></span>');
             echo $this->getVotingTemplate()->get();
@@ -264,14 +264,14 @@ class LiveVotingPlayerGUI
                 case LiveVotingPlayer::STAT_STOPPED:
                     $this->getVotingTemplate()->setVariable('TITLE', $this->txt('voter_header_stopped'));
                     $this->getVotingTemplate()->setVariable('DESCRIPTION', $this->txt('voter_info_stopped'));
-                    $this->getVotingTemplate()->setVariable('COUNT', (string)$this->getLiveVoting()->countQuestions());
-                    $this->getVotingTemplate()->setVariable('POSITION', (string)$this->getLiveVoting()->getQuestionPosition());
+                    $this->getVotingTemplate()->setVariable('COUNT', (string) $this->getLiveVoting()->countQuestions());
+                    $this->getVotingTemplate()->setVariable('POSITION', (string) $this->getLiveVoting()->getQuestionPosition());
                     $this->getVotingTemplate()->setVariable('PIN', $this->getLiveVoting()->getPin());
                     break;
                 case LiveVotingPlayer::STAT_RUNNING:
                     $this->getVotingTemplate()->setVariable('TITLE', $this->getLiveVoting()->getPlayer()->getActiveVotingObject()->getTitle());
-                    $this->getVotingTemplate()->setVariable('COUNT', (string)$this->getLiveVoting()->countQuestions());
-                    $this->getVotingTemplate()->setVariable('POSITION', (string)$this->getLiveVoting()->getQuestionPosition());
+                    $this->getVotingTemplate()->setVariable('COUNT', (string) $this->getLiveVoting()->countQuestions());
+                    $this->getVotingTemplate()->setVariable('POSITION', (string) $this->getLiveVoting()->getQuestionPosition());
                     $this->getVotingTemplate()->setVariable('PIN', $this->getLiveVoting()->getPin());
 
                     $xlvoQuestionTypesGUI = LiveVotingQuestionTypesUI::getInstance($this->getLiveVoting()->getPlayer());
@@ -326,8 +326,8 @@ class LiveVotingPlayerGUI
                 case LiveVotingPlayer::STAT_FROZEN:
                     $this->getVotingTemplate()->setVariable('TITLE', $this->txt('voter_header_frozen'));
                     $this->getVotingTemplate()->setVariable('DESCRIPTION', $this->txt('voter_info_frozen'));
-                    $this->getVotingTemplate()->setVariable('COUNT', (string)$this->getLiveVoting()->countQuestions());
-                    $this->getVotingTemplate()->setVariable('POSITION', (string)$this->getLiveVoting()->getQuestionPosition());
+                    $this->getVotingTemplate()->setVariable('COUNT', (string) $this->getLiveVoting()->countQuestions());
+                    $this->getVotingTemplate()->setVariable('POSITION', (string) $this->getLiveVoting()->getQuestionPosition());
                     $this->getVotingTemplate()->setVariable('PIN', $this->getLiveVoting()->getPin());
                     $this->getVotingTemplate()->setVariable('GLYPH', '<span class="glyphicon glyphicon-pause"></span>');
                     break;

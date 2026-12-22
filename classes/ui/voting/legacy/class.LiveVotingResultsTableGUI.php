@@ -106,9 +106,9 @@ class LiveVotingResultsTableGUI extends ilTable2GUI
         $questions = array();
 
         if (isset($this->filter['voting']) && $this->filter['voting'] != "") {
-            $a_questions[] = LiveVotingQuestion::loadQuestionById((int)$this->filter['voting']);
+            $a_questions[] = LiveVotingQuestion::loadQuestionById((int) $this->filter['voting']);
         } else if (isset($this->filter['voting_title']) && $this->filter['voting_title'] != "") {
-            $a_questions[] = LiveVotingQuestion::loadQuestionById((int)$this->filter['voting_title']);
+            $a_questions[] = LiveVotingQuestion::loadQuestionById((int) $this->filter['voting_title']);
         } else {
             $a_questions = LiveVotingQuestion::loadAllQuestionsByObjectId($obj_id);
         }

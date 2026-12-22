@@ -340,12 +340,12 @@ class MultiLineNewInputGUI extends ilFormPropertyGUI implements ilTableFilterIte
         $tpl = new ilTemplate(ilLiveVotingPlugin::getInstance()->getDirectory() . "/templates/customUI/MultiLineNewInputGUI/templates/multi_line_new_input_gui.html", true, true);
         $tpl_hidden = new ilTemplate(ilLiveVotingPlugin::getInstance()->getDirectory() . "/templates/customUI/MultiLineNewInputGUI/templates/multi_line_new_input_gui_hide.html", false, false);
 
-        $tpl->setVariable("COUNTER", htmlspecialchars((string)$counter));
+        $tpl->setVariable("COUNTER", htmlspecialchars((string) $counter));
 
         $remove_first_line = (!$this->getRequired() && empty($this->getValue(false)));
-        $tpl->setVariable("REMOVE_FIRST_LINE", htmlspecialchars((string)$remove_first_line));
-        $tpl->setVariable("REQUIRED", htmlspecialchars((string)$this->getRequired()));
-        $tpl->setVariable("SHOW_INPUT_LABEL", htmlspecialchars((string)$this->getShowInputLabel()));
+        $tpl->setVariable("REMOVE_FIRST_LINE", htmlspecialchars((string) $remove_first_line));
+        $tpl->setVariable("REQUIRED", htmlspecialchars((string) $this->getRequired()));
+        $tpl->setVariable("SHOW_INPUT_LABEL", htmlspecialchars((string) $this->getShowInputLabel()));
 
         if (!$this->getRequired()) {
             $tpl->setCurrentBlock("add_first_line");
@@ -453,7 +453,7 @@ class MultiLineNewInputGUI extends ilFormPropertyGUI implements ilTableFilterIte
         }
 
         if (method_exists($item, "setValue") && !($item instanceof ilRadioOption)) {
-            $item->setValue((string)$value);
+            $item->setValue((string) $value);
         }
     }
 

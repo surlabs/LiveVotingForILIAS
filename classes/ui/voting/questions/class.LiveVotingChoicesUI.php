@@ -183,7 +183,7 @@ class LiveVotingChoicesUI
 
                 $question->setTitle($question_data["title"] ?? null);
                 $question->setQuestion($_POST["form/input_0/input_2"] ? ilRTE::_replaceMediaObjectImageSrc($_POST["form/input_0/input_2"]) : null);
-                $question->setColumns((int)($question_data["columns"] ?? 0));
+                $question->setColumns((int) ($question_data["columns"] ?? 0));
                 $question->setMultiSelection($answers_data["selection"] ?? false);
 
                 $old_options = $question->getOptions();
@@ -237,7 +237,7 @@ class LiveVotingChoicesUI
                 }
 
                 $question->setOptions($old_options);
-                $id = ilObject::_lookupObjId((int)$_GET['ref_id']);
+                $id = ilObject::_lookupObjId((int) $_GET['ref_id']);
                 $question->setObjId($id);
                 $this->question = $question;
 

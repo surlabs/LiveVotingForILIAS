@@ -181,7 +181,7 @@ class LiveVotingFreeTextPlayerGUI extends LiveVotingQuestionTypesUI
             if ($vote->isActive()) {
                 $an->setValue($vote->getFreeInput());
             }
-            $hi2->setValue((string)$vote->getId());
+            $hi2->setValue((string) $vote->getId());
             //$form->addCommandButton(self::CMD_CLEAR, $this->txt(self::CMD_CLEAR));
         }
 

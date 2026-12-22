@@ -207,9 +207,9 @@ class LiveVotingUI
 
             $target = $DIC->ctrl()->getLinkTargetByClass("ilObjLiveVotingGUI", "startPlayer");
             if ($async) {
-                $current_selection_list->addItem($title, (string)$id, $target, '', '', '', '', false, 'xlvoPlayer.open(' . $id . ')');
+                $current_selection_list->addItem($title, (string) $id, $target, '', '', '', '', false, 'xlvoPlayer.open(' . $id . ')');
             } else {
-                $current_selection_list->addItem($title, (string)$id, $target);
+                $current_selection_list->addItem($title, (string) $id, $target);
             }
         }
 
@@ -229,7 +229,7 @@ class LiveVotingUI
         $settings = array(
             'status_running' => 1,
             'identifier' => 'xvi',
-            'use_mathjax' => (bool)$mathJaxSetting->get("enable"),
+            'use_mathjax' => (bool) $mathJaxSetting->get("enable"),
             'debug' => false,
             "isChallenge" => $this->liveVoting->getMode()->getMode() == LiveVotingMode::CHALLENGE_MODE
         );
@@ -443,9 +443,9 @@ class LiveVotingUI
             $target = $DIC->ctrl()->getLinkTarget(new ilObjLiveVotingGUI(), 'startPlayer');
 
             if ($async) {
-                $current_selection_list->addItem($t, (string)$id, $target, '', '', '', '', false, 'xlvoPlayer.open(' . $id . ')');
+                $current_selection_list->addItem($t, (string) $id, $target, '', '', '', '', false, 'xlvoPlayer.open(' . $id . ')');
             } else {
-                $current_selection_list->addItem($t, (string)$id, $target);
+                $current_selection_list->addItem($t, (string) $id, $target);
             }
         }
 

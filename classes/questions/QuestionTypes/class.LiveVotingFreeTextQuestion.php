@@ -38,8 +38,8 @@ class LiveVotingFreeTextQuestion extends LiveVotingQuestion
         parent::__construct($data);
 
         if ($data !== null) {
-            $this->multi_free_input = (bool)$data["multi_free_input"];
-            $this->answer_field = (int)$data["answer_field"];
+            $this->multi_free_input = (bool) $data["multi_free_input"];
+            $this->answer_field = (int) $data["answer_field"];
         }
     }
 
@@ -60,7 +60,7 @@ class LiveVotingFreeTextQuestion extends LiveVotingQuestion
         $database = new LiveVotingDatabase();
 
         $database->update("rep_robj_xlvo_voting_n", array(
-            "multi_free_input" => (int)$this->multi_free_input,
+            "multi_free_input" => (int) $this->multi_free_input,
             "answer_field" => $this->answer_field,
         ), array(
             "id" => $id

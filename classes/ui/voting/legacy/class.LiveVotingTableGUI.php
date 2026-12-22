@@ -169,7 +169,7 @@ class liveVotingTableGUI extends ilTable2GUI
      */
     protected function fillRow(array $a_set): void
     {
-        $question = LiveVotingQuestion::loadQuestionById((int)$a_set['id']);
+        $question = LiveVotingQuestion::loadQuestionById((int) $a_set['id']);
         $this->tpl->setVariable('TITLE', $question->getTitle());
         //->tpl->setVariable('DESCRIPTION', $this->shorten($question->getQuestion()));
 
